@@ -165,6 +165,12 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
 .game a { color: var(--ember); }
 .game-head { display: grid; gap: 1rem; }
 .game-head h2 { font-size: var(--step-3); line-height: 1.05; }
+.titlerow { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+.titlerow img { width: clamp(3.5rem, 9vw, 5.5rem); height: auto; border-radius: 22%; box-shadow: 0 0 0 1px var(--ash-rule), 0 0 34px rgba(176,70,255,.35); }
+.testers { font-size: var(--step--1); max-width: 40em; }
+.mail { color: #f3e3d6; font-weight: 500; user-select: all; overflow-wrap: anywhere; }
+.copy { font: 500 0.85rem var(--body); color: var(--ember); background: none; border: 1px solid var(--ash-rule); border-radius: 3px; padding: 0.1rem 0.5rem; cursor: pointer; margin-left: 0.2rem; }
+.copy:hover { border-color: var(--ember); }
 .game-head .sub { color: var(--ember); font-size: 1.6rem; }
 .game-head .hook { font-family: var(--accent); font-style: italic; font-size: 1.5rem; line-height: 1.35; color: #f3e3d6; max-width: 30em; }
 .play {
@@ -211,6 +217,7 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
 .foot .mark img { width: 3rem; height: 3rem; }
 .foot p { max-width: none; }
 .foot .founder { font-family: var(--display); color: var(--silver); letter-spacing: 0.04em; }
+.mail-foot { color: var(--silver); user-select: all; }
 .foot details { flex-basis: 100%; border-top: 1px solid var(--smoke); padding-top: 1rem; }
 .foot summary { cursor: pointer; color: var(--silver); width: fit-content; }
 .foot details p { margin-top: 0.6rem; max-width: 46em; }
@@ -306,25 +313,27 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
     <canvas class="embers" id="embers" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="game-head">
-        <h2>Ashen Dynasty</h2>
+        <div class="titlerow"><img src="assets/ashen-icon.webp" alt="" width="88" height="88"><h2>Ashen Dynasty</h2></div>
         <p class="sub">Dragons &amp; Heirs</p>
         <p class="hook">Your father is dead. His estate, his enemies and his last dragon egg are now yours.</p>
         <p>Hatch the egg, raise a dragon that will one day blot out the sun, and build a house that rules long after you are gone. Every choice you make is inherited by your children, and theirs.</p>
-        <div class="play" aria-label="Coming soon on Google Play">
+        <div class="play" aria-label="In closed testing, coming soon on Google Play">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4L14.4 12z" fill="#e0703a"/><path d="M14.4 12 4 2.8l13.6 6.3z" fill="#f2c879"/><path d="M14.4 12 4 21.2l13.6-6.3z" fill="#c99449"/><path d="m17.6 9.1-3.2 2.9 3.2 2.9 3.4-1.9c.9-.5.9-1.5 0-2z" fill="#e3cbbb"/></svg>
-          <span><small>Coming soon</small>Android, on Google Play</span>
+          <span><small>In closed testing now</small>Coming soon to Google Play</span>
         </div>
+        <p class="testers">Want to play before anyone else? We are looking for Android players for our closed test. Email <b class="mail">fenravenstudio@gmail.com</b> <button type="button" class="copy" data-copy="fenravenstudio@gmail.com">Copy</button> with the Gmail address you use on Google Play, and we will send you an invite.</p>
       </div>
 
       <div class="game-body">
         <dl class="feats">
-          <div><dt>Raise a legend from the egg</dt><dd>Hatch it, name it and feed it through every stage until it becomes an elder, wreathed in fire, lightning or soul-flame. Seven dragons to raise, and a phoenix that chooses only worthy rulers.</dd></div>
-          <div><dt>Fly your dragon yourself</dt><dd>Climb on a grown dragon and take to the sky in first person. Soar over your lands, then dive and breathe fire on the armies below.</dd></div>
-          <div><dt>A dynasty that outlives you</dt><dd>Marry, raise children and choose your heir. Years pass, rulers grow old and die, and the crown passes on with new strengths and flaws. Paint your own face onto your ruler's portrait.</dd></div>
-          <div><dt>Conquer a world, seat by seat</dt><dd>Six realms and eighty seats of power. Raid, lay siege to castles, bend lords into vassals and hand conquered lands to your children. Rise through seven ranks from landholder to Emperor.</dd></div>
-          <div><dt>A court full of schemes</dt><dd>Lady Eva guides your first steps while rival lords plot, matchmakers come calling, and shady towns hide black markets and slaver pens.</dd></div>
-          <div><dt>Always something new</dt><dd>Thirty-day seasons, weekend events like the Dragon Moon and the Grand Tourney, and the Hall of Houses, where your dynasty is ranked against the realm's mightiest.</dd></div>
-          <div><dt>Rule anywhere</dt><dd>Your kingdom lives on your phone. Play on the bus, on a plane or with no signal at all.</dd></div>
+          <div><dt>Raise a legend from the egg</dt><dd>Hatch the egg your father left, feed it and grow it stage by stage until it becomes an elder: wreathed in fire, lightning or soul-flame, eyes burning, breathing on the downbeat of its wings. Seven dragons to raise, and a phoenix that comes only to worthy rulers.</dd></div>
+          <div><dt>Fly your dragon yourself</dt><dd>Climb into the saddle and take to the sky in first person. Soar over your lands, then dive and breathe fire on the armies below.</dd></div>
+          <div><dt>Win wars with your head</dt><dd>Gather your war council, set your spearmen, shields and archers across three lanes and fight it out round by round. Every one of the realm's peoples, from vikings and samurai to elves, orcs, giants and demons, marches with its own troops.</dd></div>
+          <div><dt>A realm that never sleeps</dt><dd>Lords go to war with each other and beg you to back a side. Refugees arrive, sellswords offer their blades, beasts stalk the villages, and a rival house rises alongside yours, racing you to the crown.</dd></div>
+          <div><dt>A dynasty that outlives you</dt><dd>Marry, raise children and choose your heir. Years pass, rulers grow old and die, and the crown passes on with new strengths and flaws. Hand conquered lands to your children and paint your own face onto your ruler's portrait.</dd></div>
+          <div><dt>Become Sovereign of the World</dt><dd>Six realms and eighty seats of power. Raid, besiege and bend lords into vassals as you climb from landholder to Emperor, then make a last stand for the crown of the whole world and the Dragon King's egg.</dd></div>
+          <div><dt>Ride out in your own colours</dt><dd>Your knight leads your retinue on horse and on dragonback. Earn armours as your titles rise, from the Holy Crusader to the Phantom Knight, or pick a Samurai, Frostborn or Infernal look in the shop.</dd></div>
+          <div><dt>Always something new</dt><dd>Thirty-day seasons, weekend events like the Dragon Moon and the Grand Tourney, and the Hall of Houses, where your dynasty is ranked against the realm's mightiest. Your kingdom lives on your phone, so you can play anywhere, even offline.</dd></div>
         </dl>
 
         <div class="chron">
@@ -347,7 +356,7 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
 <footer class="foot">
   <div class="wrap">
     <a class="mark" href="#top"><img src="assets/emblem.webp" alt="" width="48" height="48">Fenraven Studio</a>
-    <p><span class="founder">Founded by Imrul Kayes Emon</span><br>&copy; 2026 Fenraven Studio. Ashen Dynasty: Dragons &amp; Heirs is a Fenraven game.<br><small>Phoenix bird model by NORBERTO-3D, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></p>
+    <p><span class="founder">Founded by Imrul Kayes Emon</span><br>Contact: <span class="mail-foot">fenravenstudio@gmail.com</span><br>&copy; 2026 Fenraven Studio. Ashen Dynasty: Dragons &amp; Heirs is a Fenraven game.<br><small>Phoenix bird model by NORBERTO-3D, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></p>
     <details id="privacy">
       <summary>Privacy</summary>
       <p>This site uses Google Analytics to count visits and see which parts of the page people use, such as which beast they look at. Google Analytics uses cookies and receives your approximate location, device type and the pages you view. It does not tell us who you are, and we do not sell or share this data. The site has no accounts and stores nothing else about you.</p>
@@ -401,6 +410,26 @@ Object.keys(ELDERS).forEach(function (k) { FLYERS[k] = { fw: 230, fh: ELDERS[k] 
 Object.keys(FLYERS).forEach(function (k) { var im = new Image(); im.src = FLYERS[k].src; FLYERS[k].img = im; });
 var PHX = FLYERS.phoenix.img;
 function ready(im) { return im.complete && im.naturalWidth > 0; }
+/* elder breath, as in the game: its own small sheet, one picture per flight frame at a fixed spot,
+   shown only on some downstrokes (never three beats in a row, never more than two quiet beats) */
+var BREATH = {"ember":{"x":365,"y":178,"w":78,"h":52,"down":[0.0,0.0,0.55,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"king":{"x":347,"y":185,"w":74,"h":46,"down":[0.0,0.0,0.55,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"obsidian":{"x":360,"y":195,"w":70,"h":54,"down":[0.0,0.0,0.55,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"storm":{"x":352,"y":176,"w":72,"h":56,"down":[0.0,0.0,0.55,1.0,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"bone":{"x":375,"y":173,"w":74,"h":60,"down":[0.0,0.0,0.55,1.0,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"lung":{"x":291,"y":130,"w":96,"h":36,"down":[0.0,0.0,0.55,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"ancient":{"x":373,"y":185,"w":72,"h":60,"down":[0.0,0.0,0.55,1.0,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}};
+var BIMG = {};
+Object.keys(BREATH).forEach(function (k) { var im = new Image(); im.src = 'assets/breath-' + k + '.webp'; BIMG[k] = im; });
+function newBreather() { return { last: -1, on: Math.random() < 0.5, streak: 0, gap: 0 }; }
+function breathe(c, st, k, f, x0, y0, s) {   /* frame f of dragon k drawn at x0,y0, s pixels per sheet pixel */
+  var B = BREATH[k], im = BIMG[k];
+  if (!B || !ready(im)) return;
+  if (f < st.last) {
+    if (st.on) { st.streak++; st.gap = 0; st.on = st.streak < 3 && Math.random() < 0.45; }
+    else { st.gap++; st.streak = 0; st.on = st.gap >= 2 || Math.random() < 0.5; }
+  }
+  st.last = f;
+  var w = st.on ? B.down[f] : 0;
+  if (w < 0.01) return;
+  var a = c.globalAlpha; c.globalAlpha = a * w;
+  c.drawImage(im, f * B.w, 0, B.w, B.h, x0 + B.x * s, y0 + B.y * s, B.w * s, B.h * s);
+  c.globalAlpha = a;
+}
 
 /* ---------- hero: the night fen ---------- */
 (function () {
@@ -416,7 +445,7 @@ function ready(im) { return im.complete && im.naturalWidth > 0; }
     lastDir = Math.random() < 0.7 ? -lastDir : lastDir;
     var band = ['high', 'moon', 'low'][Math.floor(Math.random() * 3)];
     var far = band === 'low';
-    return { k: queue.shift(), at: age, dur: (far ? 13 : 9) + Math.random() * 3, dir: lastDir, band: band,
+    return { br: newBreather(), k: queue.shift(), at: age, dur: (far ? 13 : 9) + Math.random() * 3, dir: lastDir, band: band,
              climb: (Math.random() - 0.5) * 0.14, wob: Math.random() * 6.28,
              scale: far ? 0.7 + Math.random() * 0.2 : 1 + Math.random() * 0.35, light: far ? 0.7 : 0.85 };
   }
@@ -488,6 +517,7 @@ function ready(im) { return im.complete && im.naturalWidth > 0; }
           c.save(); c.translate(fx, fy); c.scale(flight.dir, 1); c.rotate(-flight.climb * 0.6 + Math.sin(u * 6.28 + flight.wob) * 0.05);
           c.filter = flight.k === 'phoenix' ? 'brightness(0.95)' : 'brightness(' + flight.light + ') saturate(0.85)';
           c.drawImage(F.img, (fr % F.cols) * F.fw, Math.floor(fr / F.cols) * F.fh, F.fw, F.fh, -dw / 2, -dh / 2, dw, dh);
+          if (BREATH[flight.k]) breathe(c, flight.br, flight.k, fr, -dw / 2, -dh / 2, dw / 460);
           c.restore();
         }
       }
@@ -569,10 +599,10 @@ function ready(im) { return im.complete && im.naturalWidth > 0; }
       fact: '<b>Elder aura:</b> jade spirit-light. One of the eggs a Founder can choose.' },
     king: { name: 'The Dragon King', epi: 'Lair: the Ashen Crown', label: 'The elder Dragon King in flight, crowned in golden fire.',
       text: 'The oldest and mightiest dragon alive. Its horns are its crown, and no household can face it alone. Those who raise one rule the sky.',
-      fact: '<b>Elder aura:</b> royal gold. The mightiest beast a house can command.' },
+      fact: '<b>Elder aura:</b> royal gold. Its egg is the prize of the Sovereign of the World.' },
     ancient: { name: 'Ancient Bloodwyrm', epi: 'Lair: unknown', label: 'The elder Ancient Bloodwyrm in flight, black hide cracked with blood-red fire.',
-      text: 'Black as old ash, with blood-red fire pulsing through every crack in its hide. No one knows where it nests, and few who see it live to say.',
-      fact: '<b>Elder aura:</b> blood-red fire. The rarest of the dragons.' },
+      text: 'Black as old ash, with blood-red fire pulsing through every crack in its hide. No one knows where its kind nest. Your father found one egg, and left it to you.',
+      fact: '<b>Elder aura:</b> blood-red fire. Every reign begins with its egg.' },
     phoenix: { name: 'Aurelion, the Undying Phoenix', epi: 'Chooses its own roost', label: 'Aurelion the phoenix in flight, its feathers burning gold and red.',
       text: 'The rarest beast in the realm. It cannot be hunted, tamed or ridden: it comes only to a just ruler and leaves a tyrant. Once in each generation, a fallen ruler or heir of its house rises again from the phoenix fire.',
       fact: '<b>Legendary.</b> Its tears heal the wounded, and where it nests winter cannot stop the harvest.' }
@@ -587,10 +617,10 @@ function ready(im) { return im.complete && im.naturalWidth > 0; }
     ancient:  { a: '#3a0508', b: '#070101', glow: 'rgba(232,22,30,', mote: [255, 90, 70] },
     phoenix:  { a: '#47300c', b: '#060301', glow: 'rgba(255,200,110,', mote: [255, 190, 90] }
   };
-  var cur = 'storm', since = 0, parts = [], bolt = null, nextBolt = 1.2;
+  var br = newBreather(), cur = 'storm', since = 0, parts = [], bolt = null, nextBolt = 1.2;
   function size() { S = fit(cv); }
   function set(k) {
-    cur = k; since = performance.now() / 1000; parts = []; bolt = null; nextBolt = 1.2;
+    cur = k; since = performance.now() / 1000; parts = []; bolt = null; nextBolt = 1.2; br = newBreather(); br.on = true;
     var d = B[k];
     document.getElementById('l-name').textContent = d.name;
     document.getElementById('l-epi').textContent = d.epi;
@@ -663,6 +693,7 @@ function ready(im) { return im.complete && im.naturalWidth > 0; }
         var ef = Math.floor(t * 7.14) % 20, ih = Math.min(H * 1.22, W * 1.12 * fh / 460), iw = ih * 460 / fh;
         c.translate(W / 2, H / 2 + Math.sin(t * 1.1) * H * 0.02);
         c.drawImage(im, (ef % 8) * 460, Math.floor(ef / 8) * fh, 460, fh, -iw / 2, -ih / 2, iw, ih);
+        breathe(c, br, k, ef, -iw / 2, -ih / 2, iw / 460);
         if (flash > 0) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = flash * 0.3; c.drawImage(im, (ef % 8) * 460, Math.floor(ef / 8) * fh, 460, fh, -iw / 2, -ih / 2, iw, ih); }
       }
     }
@@ -744,6 +775,15 @@ function ready(im) { return im.complete && im.naturalWidth > 0; }
   });
   show();
 })();
+
+/* ---------- copy the contact address ---------- */
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
+    try { navigator.clipboard.writeText(b.dataset.copy).then(done, function () {}); } catch (e) {}
+    try { track('copy_email', {}); } catch (e) {}
+  });
+});
 
 /* ---------- cookie choice and events ---------- */
 (function () {
