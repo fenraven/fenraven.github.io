@@ -235,6 +235,26 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
 .notice .no { background: transparent; color: var(--silver); border-color: var(--smoke); }
 .linkish { font: inherit; color: var(--gold-hi); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
+
+/* ---- The Darkness Has a Job: candlelight on black ---- */
+.game.dark { background: #0a0a0b; border-block-color: #1c1c1e; color: #a7a49c; }
+.game.dark a { color: #e8d9b8; }
+.game.dark .game-head .sub { color: #e8d9b8; }
+.game.dark .game-head .hook { color: #f4ecdc; }
+.game.dark .feats dt { color: #f4ecdc; }
+.game.dark .titlerow img { box-shadow: 0 0 0 1px #2a2a2c, 0 0 34px rgba(232,217,184,.22); }
+.game.dark .play small { color: #e8d9b8; }
+.game.dark canvas.motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.shots { display: grid; gap: 0.9rem; min-width: 0; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px #232325; background: #000; }
+.shots figcaption { font-family: var(--accent); font-style: italic; color: #e8d9b8; font-size: 1.1rem; margin-top: 0.4rem; }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.thumbs button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; opacity: 0.55; transition: opacity .2s; }
+.thumbs button img { border-radius: 8px; }
+.thumbs button[aria-pressed="true"], .thumbs button:hover, .thumbs button:focus-visible { opacity: 1; outline: 1px solid #e8d9b8; outline-offset: 2px; }
+.shots .crew { margin-top: 1rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
@@ -250,6 +270,7 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
       <a href="#studio">Studio</a>
       <a href="#dragons">Dragons</a>
       <a href="#ashen-dynasty">Ashen Dynasty</a>
+      <a href="#darkness">The Darkness Has a Job</a>
     </nav>
   </div>
 </header>
@@ -258,7 +279,7 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
   <canvas id="fen" aria-hidden="true"></canvas>
   <div class="hero-in">
     <h1 class="logo"><img src="assets/logo.webp" alt="Fenraven Studio" width="960" height="960"></h1>
-    <p>An independent game studio. We build worlds you rule from your phone. Our first, a kingdom of dragons and heirs, is nearly ready.</p>
+    <p>An independent game studio making worlds for your phone: a kingdom of dragons and heirs, and a shadow creature with one job to do.</p>
     <a class="cue" href="#ashen-dynasty">Meet our first game
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
     </a>
@@ -270,12 +291,12 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
     <div class="wrap">
       <div class="say">
         <h2>Small studio, long games</h2>
-        <p>Fenraven makes strategy games for people who like to come back to the same world for months. A kingdom you start today should still be yours, and still be interesting, three rulers later.</p>
-        <p>We are working on one game at a time. Right now that game is <a href="#ashen-dynasty">Ashen Dynasty: Dragons &amp; Heirs</a>.</p>
+        <p>Fenraven makes games for people who like to come back to the same world for months. A kingdom you start today should still be yours, and still be interesting, three rulers later.</p>
+        <p>Right now there are two: <a href="#ashen-dynasty">Ashen Dynasty: Dragons &amp; Heirs</a>, a dynasty strategy game, and <a href="#darkness">The Darkness Has a Job</a>, a quiet stealth puzzle about a shadow that only wants the lights off.</p>
       </div>
       <ul class="vows">
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg><div><strong>Your save stays with you</strong>The whole kingdom runs on your phone, so you can rule on a train, on a plane or with no signal at all.</div></li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg><div><strong>Free to play, fair to play</strong>Every dragon, rank and realm can be earned by playing. Paying only makes things faster.</div></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg><div><strong>Fair to play</strong>In Ashen Dynasty every dragon, rank and realm can be earned by playing. The Darkness Has a Job is one honest price, with no ads, and the first hour is free to try.</div></li>
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg><div><strong>Built from player feedback</strong>Each release starts with a list of what players told us after the last one.</div></li>
       </ul>
     </div>
@@ -350,17 +371,59 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
       </div>
     </div>
   </section>
+
+  <section class="game dark" id="darkness">
+    <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="game-head">
+        <div class="titlerow"><img src="assets/darkness/icon.webp" alt="" width="88" height="88"><h2>The Darkness Has a Job</h2></div>
+        <p class="sub">A shadow in a building full of lights</p>
+        <p class="hook">The building never turns its lights off. You are the shadow that has to get out anyway.</p>
+        <p>Drag lamps along their rails, push crates into the beams, pull levers and slip past patrolling robots. The light is the danger: stay in the dark and keep moving. A side-on stealth puzzle in the spirit of Limbo, built for one thumb on each side of your phone.</p>
+        <div class="play" aria-label="Coming soon to Google Play, first hour free">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4L14.4 12z" fill="#8a8578"/><path d="M14.4 12 4 2.8l13.6 6.3z" fill="#e8d9b8"/><path d="M14.4 12 4 21.2l13.6-6.3z" fill="#b9ad93"/><path d="m17.6 9.1-3.2 2.9 3.2 2.9 3.4-1.9c.9-.5.9-1.5 0-2z" fill="#f4ecdc"/></svg>
+          <span><small>Try the first hour free</small>Coming soon to Google Play</span>
+        </div>
+      </div>
+
+      <div class="game-body">
+        <dl class="feats">
+          <div><dt>150 levels, 15 chapters</dt><dd>From the empty offices After Hours to the rooftop of the Night Manager. Every chapter adds a new idea: timers, turrets, drones, black water, fire with sprinklers, steam vents and lightning that lights every room at once.</dd></div>
+          <div><dt>Thirteen places to hide</dt><dd>Offices, archives, labs and server halls, a flooded basement, the furnace, storm floors, a jungle greenhouse, frozen cold storage, a sunken underwater floor, the rooftop and the core. Each one has its own objects: bushes and logs, ice blocks, treasure chests, anglerfish, giant fireflies and searchlights.</dd></div>
+          <div><dt>Robots that keep their routes</dt><dd>Watchers walk the same paths every night. The Mk II glances over its shoulder. Drones light the floor beneath them. Learn the pattern, then move.</dd></div>
+          <div><dt>Fourteen creatures</dt><dd>Unlock new shadows by finishing levels, earning stars and finding candles: a janitor with a mop, an owl, a knight with a shield, a candle-bodied Wick, an ink wyrm and a lamp moth.</dd></div>
+          <div><dt>Stars for stealth</dt><dd>Five stars per level, for staying unseen and finding the candle hidden in every room. No timers in the main game, so you can take each room at your own pace.</dd></div>
+          <div><dt>Something every day</dt><dd>A Daily Challenge puts one level against the clock, with a streak bonus, and Daily Gifts reward coming back. Every sound is made for the game, and it plays fully offline, with no ads.</dd></div>
+        </dl>
+
+        <div class="shots">
+          <figure class="main"><img id="d-shot" src="assets/darkness/office.webp" alt="The shadow creature hiding in a dark office while a lamp lights the room." width="1280" height="600" loading="lazy"><figcaption id="d-cap">After Hours: the offices</figcaption></figure>
+          <div class="thumbs" role="group" aria-label="Environments">
+            <button type="button" aria-pressed="true" data-src="office" data-cap="After Hours: the offices"><img src="assets/darkness/office.webp" alt="Offices" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="basement" data-cap="Flooded Basement: black water"><img src="assets/darkness/basement.webp" alt="Flooded basement" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="furnace" data-cap="The Furnace: fire and sprinklers"><img src="assets/darkness/furnace.webp" alt="Furnace" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="storm" data-cap="Storm Floors: hide before the lightning"><img src="assets/darkness/storm.webp" alt="Storm floors" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="frozen" data-cap="Cold Storage: ice and snow"><img src="assets/darkness/frozen.webp" alt="Frozen cold storage" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="underwater" data-cap="The Sunken Floor: anglerfish and bubbles"><img src="assets/darkness/underwater.webp" alt="Underwater floor" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="jungle" data-cap="The Overgrowth: a jungle greenhouse"><img src="assets/darkness/jungle.webp" alt="Jungle greenhouse" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="rooftop" data-cap="The Night Manager: the rooftop"><img src="assets/darkness/rooftop.webp" alt="Rooftop" loading="lazy" width="1280" height="600"></button>
+          </div>
+          <figure class="crew"><img src="assets/darkness/creatures.webp" alt="All fourteen shadow creatures, from Shade to Lamp Moth." width="960" height="540" loading="lazy"><figcaption>All fourteen shadows</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <a class="mark" href="#top"><img src="assets/emblem.webp" alt="" width="48" height="48">Fenraven Studio</a>
-    <p><span class="founder">Founded by Imrul Kayes Emon</span><br>Contact: <span class="mail-foot">fenravenstudio@gmail.com</span><br>&copy; 2026 Fenraven Studio. Ashen Dynasty: Dragons &amp; Heirs is a Fenraven game.<br><small>Phoenix bird model by NORBERTO-3D, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></p>
+    <p><span class="founder">Founded by Imrul Kayes Emon</span><br>Contact: <span class="mail-foot">fenravenstudio@gmail.com</span><br>&copy; 2026 Fenraven Studio. Ashen Dynasty: Dragons &amp; Heirs and The Darkness Has a Job are Fenraven games.<br><small>Phoenix bird model by NORBERTO-3D, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></p>
     <details id="privacy">
       <summary>Privacy</summary>
       <p>This site uses Google Analytics to count visits and see which parts of the page people use, such as which beast they look at. Google Analytics uses cookies and receives your approximate location, device type and the pages you view. It does not tell us who you are, and we do not sell or share this data. The site has no accounts and stores nothing else about you.</p>
       <p>You can change your choice at any time: <button type="button" id="ga-reset" class="linkish">show the cookie choice again</button>.</p>
-      <p>For the game itself, see the <a href="privacy.html">Ashen Dynasty privacy policy</a>.</p>
+      <p>For the games themselves, see the <a href="privacy.html">Ashen Dynasty privacy policy</a> and the <a href="privacy-darkness.html">The Darkness Has a Job privacy policy</a>.</p>
     </details>
   </div>
 </footer>
@@ -801,6 +864,40 @@ document.querySelectorAll('.copy').forEach(function (b) {
   var years = 0;
   document.getElementById('c-go').addEventListener('click', function () { years++; if (years === 1 || years % 5 === 0) track('let_years_pass', { presses: years }); });
   document.querySelectorAll('.nav a, .cue').forEach(function (a) { a.addEventListener('click', function () { track('nav_click', { target: a.getAttribute('href') }); }); });
+})();
+
+// The Darkness Has a Job: environment gallery and drifting dust in the light
+(function () {
+  var main = document.getElementById('d-shot'), cap = document.getElementById('d-cap');
+  document.querySelectorAll('#darkness .thumbs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#darkness .thumbs button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      main.src = 'assets/darkness/' + b.dataset.src + '.webp';
+      main.alt = b.querySelector('img').alt;
+      cap.textContent = b.dataset.cap;
+      if (typeof track === 'function') track('darkness_env', { env: b.dataset.src });
+    });
+  });
+  var cv = document.getElementById('motes');
+  if (!cv || STILL) return;
+  var ctx = cv.getContext('2d'), r = rng(29), dots = [];
+  for (var i = 0; i < 46; i++) dots.push({ x: r(), y: r(), s: 0.4 + r() * 1.4, v: 0.02 + r() * 0.05, p: r() * 6.28 });
+  function draw(t) {
+    var w = cv.clientWidth, h = cv.clientHeight, d = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var g = ctx.createRadialGradient(w * 0.82, -h * 0.05, 0, w * 0.82, -h * 0.05, h * 0.9);
+    g.addColorStop(0, 'rgba(244,236,220,0.10)'); g.addColorStop(1, 'rgba(244,236,220,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    dots.forEach(function (o) {
+      var x = ((o.x + Math.sin(t / 4000 + o.p) * 0.02) % 1) * w, y = ((o.y - t / 1000 * o.v * 0.05 + 10) % 1) * h;
+      ctx.fillStyle = 'rgba(244,236,220,' + (0.18 + 0.18 * Math.sin(t / 900 + o.p)) + ')';
+      ctx.fillRect(x, y, o.s, o.s);
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
 })();
 </script>
 </body>
