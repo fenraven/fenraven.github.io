@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Alegreya+Sans:wght@400;500;700&family=Griffy&display=swap">
 <link rel="preload" as="image" href="assets/logo.webp">
 <link rel="preload" as="image" href="assets/elder-storm.webp">
 <script>
@@ -242,6 +242,12 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
 .game.dark .game-head .sub { color: #e8d9b8; }
 .game.dark .game-head .hook { color: #f4ecdc; }
 .game.dark .feats dt { color: #f4ecdc; }
+.inexo-logo { font-family: "Griffy", var(--accent); font-weight: 400; letter-spacing: 0.01em; font-size: 1.35em; line-height: 1; }
+.inexo-logo small { display: block; font-family: var(--accent); font-style: italic; font-size: 0.42em; letter-spacing: 0.02em; color: var(--gold); opacity: .9; margin-top: .2em; }
+.mascot { display: flex; gap: 1.1rem; align-items: center; margin: 1.4rem 0 0.4rem; padding: 0.9rem; border: 1px solid #2a2a2c; border-radius: 18px; background: rgba(120,90,200,.06); }
+.mascot img { width: 6.5rem; height: auto; border-radius: 22%; box-shadow: 0 0 30px rgba(140,100,255,.3); }
+.mascot p { margin: 0; }
+.shots .crew img { border-radius: 14px; }
 .game.dark .titlerow img { box-shadow: 0 0 0 1px #2a2a2c, 0 0 34px rgba(232,217,184,.22); }
 .game.dark .play small { color: #e8d9b8; }
 .game.dark canvas.motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -249,7 +255,7 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px #232325; background: #000; }
 .shots figcaption { font-family: var(--accent); font-style: italic; color: #e8d9b8; font-size: 1.1rem; margin-top: 0.4rem; }
-.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
 .thumbs button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; opacity: 0.55; transition: opacity .2s; }
 .thumbs button img { border-radius: 8px; }
 .thumbs button[aria-pressed="true"], .thumbs button:hover, .thumbs button:focus-visible { opacity: 1; outline: 1px solid #e8d9b8; outline-offset: 2px; }
@@ -376,14 +382,15 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
     <canvas class="motes" id="motes" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="game-head">
-        <div class="titlerow"><img src="assets/darkness/icon.webp" alt="" width="88" height="88"><h2>Inexo<span style="display:block;font-size:.5em;opacity:.8;margin-top:.15em">The Darkness Has a Job</span></h2></div>
+        <div class="titlerow"><img src="assets/darkness/icon.webp" alt="" width="88" height="88"><h2 class="inexo-logo">Inexo<small>The Darkness Has a Job</small></h2></div>
         <p class="sub">A shadow in a building full of lights</p>
-        <p class="hook">The building never turns its lights off. You are the shadow that has to get out anyway.</p>
+        <p class="hook">The building never turns its lights off. You are Inexo, the shadow that has to get out anyway.</p>
         <p>Drag lamps along their rails, push crates into the beams, pull levers and slip past patrolling robots. The light is the danger: stay in the dark and keep moving. A side-on stealth puzzle in the spirit of Limbo, built for one thumb on each side of your phone.</p>
-        <div class="play" aria-label="Coming soon to Google Play, first hour free">
+        <div class="play" aria-label="In closed testing on Google Play, first hour free">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4L14.4 12z" fill="#8a8578"/><path d="M14.4 12 4 2.8l13.6 6.3z" fill="#e8d9b8"/><path d="M14.4 12 4 21.2l13.6-6.3z" fill="#b9ad93"/><path d="m17.6 9.1-3.2 2.9 3.2 2.9 3.4-1.9c.9-.5.9-1.5 0-2z" fill="#f4ecdc"/></svg>
-          <span><small>Try the first hour free</small>Coming soon to Google Play</span>
+          <span><small>Try the first hour free</small>In closed testing on Google Play</span>
         </div>
+        <div class="mascot"><img src="assets/darkness/mascot.webp" alt="Inexo, a small horned shadow with big glowing eyes, peeking over a wall under a lantern" width="640" height="640" loading="lazy"><p><strong>Meet Inexo.</strong> Two curved horns, two glowing eyes and a lot of curiosity about lamps, which never ends well.</p></div>
       </div>
 
       <div class="game-body">
@@ -391,7 +398,8 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
           <div><dt>150 levels, 15 chapters</dt><dd>From the empty offices After Hours to the rooftop of the Night Manager. Every chapter adds a new idea: timers, turrets, drones, black water, fire with sprinklers, steam vents and lightning that lights every room at once.</dd></div>
           <div><dt>Thirteen places to hide</dt><dd>Offices, archives, labs and server halls, a flooded basement, the furnace, storm floors, a jungle greenhouse, frozen cold storage, a sunken underwater floor, the rooftop and the core. Each one has its own objects: bushes and logs, ice blocks, treasure chests, anglerfish, giant fireflies and searchlights.</dd></div>
           <div><dt>Robots that keep their routes</dt><dd>Watchers walk the same paths every night. The Mk II glances over its shoulder. Drones light the floor beneath them. Learn the pattern, then move.</dd></div>
-          <div><dt>Fourteen creatures</dt><dd>Unlock new shadows by finishing levels, earning stars and finding candles: a janitor with a mop, an owl, a knight with a shield, a candle-bodied Wick, an ink wyrm and a lamp moth.</dd></div>
+          <div><dt>A home in the dark</dt><dd>Between levels, your creature lives on the home screen. It wanders, naps, thinks, talks to you and sometimes reaches into the lamplight to see what happens. Unlock eight rooms for it, from a night office to a sunken bunker.</dd></div>
+          <div><dt>Fourteen creatures</dt><dd>Start as Inexo and unlock new shadows by finishing levels, earning stars and finding candles: a janitor with a mop, an owl, a knight with a shield, a candle-bodied Wick, an ink wyrm and a lamp moth.</dd></div>
           <div><dt>Stars for stealth</dt><dd>Five stars per level, for staying unseen and finding the candle hidden in every room. No timers in the main game, so you can take each room at your own pace.</dd></div>
           <div><dt>Something every day</dt><dd>A Daily Challenge puts one level against the clock, with a streak bonus, and Daily Gifts reward coming back. Every sound is made for the game, and it plays fully offline, with no ads.</dd></div>
         </dl>
@@ -400,6 +408,8 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
           <figure class="main"><img id="d-shot" src="assets/darkness/office.webp" alt="The shadow creature hiding in a dark office while a lamp lights the room." width="1280" height="600" loading="lazy"><figcaption id="d-cap">After Hours: the offices</figcaption></figure>
           <div class="thumbs" role="group" aria-label="Environments">
             <button type="button" aria-pressed="true" data-src="office" data-cap="After Hours: the offices"><img src="assets/darkness/office.webp" alt="Offices" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="home" data-cap="Home: Inexo has something to say"><img src="assets/darkness/home.webp" alt="Home screen, night office" loading="lazy" width="1280" height="600"></button>
+            <button type="button" aria-pressed="false" data-src="home-greenhouse" data-cap="Home: curious about the light"><img src="assets/darkness/home-greenhouse.webp" alt="Home screen, greenhouse" loading="lazy" width="1280" height="600"></button>
             <button type="button" aria-pressed="false" data-src="basement" data-cap="Flooded Basement: black water"><img src="assets/darkness/basement.webp" alt="Flooded basement" loading="lazy" width="1280" height="600"></button>
             <button type="button" aria-pressed="false" data-src="furnace" data-cap="The Furnace: fire and sprinklers"><img src="assets/darkness/furnace.webp" alt="Furnace" loading="lazy" width="1280" height="600"></button>
             <button type="button" aria-pressed="false" data-src="storm" data-cap="Storm Floors: hide before the lightning"><img src="assets/darkness/storm.webp" alt="Storm floors" loading="lazy" width="1280" height="600"></button>
@@ -408,7 +418,7 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
             <button type="button" aria-pressed="false" data-src="jungle" data-cap="The Overgrowth: a jungle greenhouse"><img src="assets/darkness/jungle.webp" alt="Jungle greenhouse" loading="lazy" width="1280" height="600"></button>
             <button type="button" aria-pressed="false" data-src="rooftop" data-cap="The Night Manager: the rooftop"><img src="assets/darkness/rooftop.webp" alt="Rooftop" loading="lazy" width="1280" height="600"></button>
           </div>
-          <figure class="crew"><img src="assets/darkness/creatures.webp" alt="All fourteen shadow creatures, from Shade to Lamp Moth." width="960" height="540" loading="lazy"><figcaption>All fourteen shadows</figcaption></figure>
+          <figure class="crew"><picture><source media="(max-width: 720px)" srcset="assets/darkness/creatures-m.webp" width="1008" height="1400"><img src="assets/darkness/creatures.webp" alt="All fourteen shadow creatures, each on its own card: Inexo, Night Janitor, Site Shadow, Strider, Night Owl, Lantern Thief, Puddle, Ember, Raincoat, Gloom Knight, The Overseer, Wick, Ink Wyrm and Lamp Moth." width="1752" height="708" loading="lazy"></picture><figcaption>All fourteen shadows</figcaption></figure>
         </div>
       </div>
     </div>
