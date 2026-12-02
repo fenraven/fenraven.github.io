@@ -1,0 +1,55 @@
+/* Fenraven Studio home page: the night fen hero, the studio note and the game cards. */
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; background: var(--night); min-height: clamp(34rem, 100svh, 56rem); display: grid; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-in {
+  position: relative; align-self: center; justify-self: center;
+  display: grid; justify-items: center; gap: 0.75rem; text-align: center;
+  padding-block: 6rem 4rem;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.logo { position: relative; width: min(30rem, 82vw); aspect-ratio: 1; max-width: 100%; }
+.logo img { width: 100%; height: 100%; mix-blend-mode: lighten; animation: rise 1.8s cubic-bezier(.2,.7,.2,1) 0.2s both; }
+.logo::after { /* one gold glint across the lettering after it rises */
+  content: ""; position: absolute; inset: 62% 6% 14% 6%; pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255,226,160,.55) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%; background-position: 130% 0;
+  mix-blend-mode: screen; animation: glint 1.4s ease-in-out 1.7s both;
+  -webkit-mask: radial-gradient(closest-side, #000 70%, transparent);
+          mask: radial-gradient(closest-side, #000 70%, transparent);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes glint { from { background-position: 130% 0; opacity: 1; } to { background-position: -30% 0; opacity: 1; } }
+.hero-in p { color: var(--silver); font-size: 1.15rem; max-width: 30em; animation: fadein 1.2s ease 1.2s both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.cue { margin-top: 1.25rem; display: inline-flex; gap: 0.6rem; align-items: center; color: var(--gold); text-decoration: none; font-family: var(--display); letter-spacing: 0.12em; font-size: 0.9rem; animation: fadein 1.2s ease 1.6s both; }
+.cue svg { width: 1rem; height: 1rem; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(4px); } }
+
+/* ---------- studio ---------- */
+.studio { padding-block: clamp(4rem, 9vw, 7rem); }
+.studio .wrap { display: grid; gap: 2.5rem 4.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.say { display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
+.vows { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; min-width: 0; }
+.vows li { padding-block: 1.1rem; border-top: 1px solid var(--smoke); display: grid; grid-template-columns: 1.5rem 1fr; gap: 0 0.9rem; }
+.vows li:last-child { border-bottom: 1px solid var(--smoke); }
+.vows svg { width: 1.1rem; height: 1.1rem; margin-top: 0.45rem; fill: var(--gold); }
+.vows strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--silver); line-height: 1.3; margin-bottom: 0.2rem; letter-spacing: 0.02em; }
+
+/* ---------- our games ---------- */
+.games { padding-block: 0 clamp(4rem, 9vw, 7rem); }
+.games-head { display: grid; gap: 0.6rem; margin-bottom: 2rem; }
+.cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.card { position: relative; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--c-rule, var(--smoke)); border-radius: 14px; overflow: hidden; background: var(--c-bg, var(--char)); transition: border-color .2s, transform .2s; }
+.card:hover, .card:focus-within { border-color: var(--c-accent, var(--gold)); transform: translateY(-2px); }
+.card > img { width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; }
+.card-in { padding: 1.4rem 1.5rem 1.6rem; display: grid; gap: 0.6rem; align-content: start; }
+.card h3 { display: flex; align-items: center; gap: 0.75rem; }
+.card h3 img { width: 2.6rem; height: 2.6rem; border-radius: 22%; }
+.card h3 a { color: var(--silver); text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole card is the link */
+.card .sub { color: var(--c-accent, var(--gold)); font-size: 1.2rem; }
+.card .status { font-size: var(--step--1); color: var(--c-accent, var(--gold)); letter-spacing: 0.04em; }
+.card.ashen { --c-bg: #0c0514; --c-rule: #2a1840; --c-accent: #f0c878; }
+.card.inexo { --c-bg: #0d0b12; --c-rule: #2a2533; --c-accent: #b9a6ff; }

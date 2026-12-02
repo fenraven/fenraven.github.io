@@ -1,0 +1,90 @@
+/* Ashen Dynasty page. Design system taken from the Obsidian Ravager Google Play feature graphic
+   (store/feature_obsidian.png):
+   - ground: violet-black #050308 under a night violet #0c0514, with a purple glow (#2a0f45, #390b35)
+   - title: Alegreya SC in dragon gold #f0c878, a gold rule #c89048 with a diamond, subtitle in pale lilac #e8e0f0
+   - body: Alegreya Sans in lavender #c8b8e0
+   - accents: obsidian crystal #a870d8, deep crystal #603098, falling crystal shards, a dark mountain #0e0816 */
+.page-ashen {
+  --display: "Alegreya SC", "Cinzel", Georgia, serif;
+  --ad-ground: #050308; --ad-night: #0c0514; --ad-glow: #2a0f45; --ad-glow-hi: #390b35;
+  --ad-gold: #f0c878; --ad-gold-rule: #c89048; --ad-lilac: #e8e0f0; --ad-lavender: #c8b8e0;
+  --ad-crystal: #a870d8; --ad-crystal-deep: #603098; --ad-mountain: #0e0816; --ad-rule: #241433;
+  --gold: var(--ad-gold); --gold-hi: var(--ad-gold); --silver: var(--ad-lilac); --mist: var(--ad-lavender); --smoke: var(--ad-rule); --night: var(--ad-ground);
+  background: var(--ad-ground);
+}
+.page-ashen .top.solid { background: rgba(5,3,8,.86); }
+.page-ashen h1, .page-ashen h2, .page-ashen h3 { font-weight: 500; letter-spacing: 0.01em; }
+.page-ashen h2, .page-ashen h3 { color: var(--ad-gold); }
+.game.ashen { --g-bg: var(--ad-ground); --g-text: var(--ad-lavender); --g-rule: var(--ad-rule); --g-accent: var(--ad-gold); --g-strong: var(--ad-lilac); --g-glow: rgba(168,112,216,.45);
+  background: radial-gradient(70% 80% at 72% 30%, var(--ad-glow), transparent 70%), radial-gradient(40% 40% at 60% 0%, var(--ad-glow-hi), transparent 70%), linear-gradient(90deg, var(--ad-ground), var(--ad-night)); }
+.game canvas.shards { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* the opening band: the obsidian dragon behind the title, as on the feature graphic */
+.game.ashen.lead { padding-top: clamp(3rem, 8vw, 6rem); }
+.lead-art { position: absolute; top: 0; right: 0; width: min(46rem, 92vw); aspect-ratio: 539 / 500; pointer-events: none;
+  background: url(assets/obsidian-dragon.webp) center / contain no-repeat;
+  -webkit-mask: radial-gradient(closest-side at 58% 48%, #000 62%, transparent 100%);
+          mask: radial-gradient(closest-side at 58% 48%, #000 62%, transparent 100%); }
+@media (max-width: 52rem) { .lead-art { opacity: .45; } }
+.game.ashen .game-head h1 { color: var(--ad-gold); font-size: clamp(2.8rem, 8vw, 4.8rem); line-height: 1; text-shadow: 0 2px 28px rgba(5,3,8,.9); }
+.rule-diamond { display: flex; align-items: center; gap: 0.7rem; width: min(22rem, 100%); color: var(--ad-gold-rule); }
+.rule-diamond::before, .rule-diamond::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.rule-diamond i { width: 0.6rem; height: 0.6rem; background: currentColor; transform: rotate(45deg); }
+.game.ashen .game-head .sub { font-family: var(--display); font-style: normal; color: var(--ad-lilac); font-size: clamp(1.5rem, 3.8vw, 2.1rem); }
+.game.ashen .game-head .hook { font-family: var(--body); font-style: normal; color: var(--ad-lavender); font-size: 1.3rem; }
+.game.ashen .play { border-color: var(--ad-crystal-deep); background: rgba(168,112,216,.1); color: var(--ad-lilac); }
+.game.ashen .play small { color: var(--ad-crystal); }
+.game.ashen .feats dt { color: var(--ad-gold); }
+.game.ashen a { color: var(--ad-crystal); }
+.mountain { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; pointer-events: none; background: var(--ad-mountain);
+  clip-path: polygon(0 70%, 12% 55%, 22% 62%, 38% 40%, 50% 52%, 62% 18%, 74% 44%, 86% 34%, 100% 52%, 100% 100%, 0 100%); opacity: .9; }
+.shots-row { margin-top: 3rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16rem, 1fr); gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
+.shots-row img { width: 100%; height: auto; border-radius: 12px; scroll-snap-align: start; box-shadow: 0 0 0 1px var(--ad-rule), 0 0 30px rgba(96,48,152,.25); }
+.dragons { background: radial-gradient(60% 60% at 30% 40%, rgba(42,15,69,.55), transparent 70%), var(--ad-ground); }
+.stage { border-radius: 14px; overflow: hidden; box-shadow: 0 0 40px rgba(96,48,152,.2); }
+.page-ashen .tab[aria-selected="true"] { color: var(--ad-ground); background: var(--ad-gold); border-color: var(--ad-gold); }
+.tab:hover { border-color: var(--ad-crystal); }
+
+/* ---------- dragons ---------- */
+.dragons { padding-block: clamp(4rem, 9vw, 7rem); }
+.dragons-head { display: grid; gap: 0.6rem; margin-bottom: 2rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.tab {
+  font: 600 0.95rem var(--display); letter-spacing: 0.06em; color: var(--mist); cursor: pointer;
+  background: transparent; border: 1px solid var(--ad-rule); border-radius: 99px; padding: 0.5rem 1.05rem;
+  display: inline-flex; align-items: center; gap: 0.55rem; transition: color .2s, border-color .2s, background .2s;
+}
+.tab i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.tab:hover { color: var(--silver); border-color: var(--gold); }
+.tab[aria-selected="true"] { color: var(--night); background: var(--silver); border-color: var(--silver); }
+.stage { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); border: 1px solid var(--ad-rule); background: #0a0512; }
+.stage canvas { width: 100%; aspect-ratio: 3 / 2; display: block; background: #050308; max-width: 100%; }
+.lore { padding: clamp(1.5rem, 4vw, 2.75rem); display: grid; gap: 0.9rem; align-content: center; min-width: 0; }
+.lore .sub { font-size: 1.3rem; }
+.lore .fact { border-top: 1px solid var(--ad-rule); padding-top: 0.9rem; font-size: var(--step--1); color: var(--mist); }
+.lore .fact b { color: var(--silver); font-weight: 500; }
+
+/* the chronicle */
+.chron { background: rgba(12,5,20,.78); border: 1px solid var(--ad-rule); padding: 1.6rem; min-width: 0; display: grid; gap: 1rem; backdrop-filter: blur(2px); }
+.chron h3 { color: var(--ad-lilac); }
+.now { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; align-items: center; }
+.crownbox { grid-row: span 3; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 1px solid var(--ad-rule); display: grid; place-items: center; background: radial-gradient(circle, rgba(168,112,216,.22), transparent 70%); }
+.crownbox svg { width: 2rem; height: 2rem; fill: var(--gold-hi); }
+.crownbox.pass svg { animation: crown 1.1s cubic-bezier(.3,.7,.3,1); }
+@keyframes crown { 0% { transform: translateY(0) rotate(0); opacity: 1; } 35% { transform: translateY(-18px) rotate(-12deg); opacity: 0; } 36% { transform: translateY(18px) rotate(10deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.crownbox.pass { animation: flare 1.1s ease; }
+@keyframes flare { 40% { box-shadow: 0 0 0 0 rgba(242,200,121,0); } 60% { box-shadow: 0 0 28px 6px rgba(242,200,121,.45); } 100% { box-shadow: 0 0 0 0 rgba(242,200,121,0); } }
+.now span { font-variant-numeric: tabular-nums; color: var(--ad-lilac); font-size: 1rem; }
+.now b { font-weight: 500; color: var(--ad-crystal); }
+.chron ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.chron li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.75rem; animation: fadein .5s ease; }
+.chron li span:first-child { font-variant-numeric: tabular-nums; color: var(--ad-crystal); }
+.chron li span:last-child { min-width: 0; }
+.chron li:not(:first-child) { opacity: 0.6; animation: none; }
+.chron button {
+  justify-self: start; font: 600 1rem var(--display); letter-spacing: 0.06em; cursor: pointer;
+  background: linear-gradient(180deg, var(--ad-crystal), var(--ad-crystal-deep)); color: #0b0612; border: 0; padding: 0.7rem 1.35rem; border-radius: 3px; transition: background .2s, transform .1s;
+}
+.chron button:hover { filter: brightness(1.1); }
+.chron button:active { transform: translateY(1px); }
+.chron small { font-size: 0.9rem; opacity: 0.75; }

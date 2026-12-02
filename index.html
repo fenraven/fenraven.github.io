@@ -4,279 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fenraven Studio</title>
-<meta name="description" content="Fenraven Studio is an independent game studio. Our first game, Ashen Dynasty: Dragons &amp; Heirs, is coming to Android.">
+<meta name="description" content="Fenraven Studio is an independent game studio making Ashen Dynasty: Dragons &amp; Heirs and Inexo: The Darkness Has a Job for Android.">
 <meta name="theme-color" content="#040606">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://fenraven.github.io/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fenraven Studio">
 <meta property="og:title" content="Fenraven Studio">
-<meta property="og:description" content="An independent game studio. Our first game, Ashen Dynasty: Dragons &amp; Heirs, is coming to Android.">
+<meta property="og:description" content="Fenraven Studio is an independent game studio making Ashen Dynasty: Dragons &amp; Heirs and Inexo: The Darkness Has a Job for Android.">
 <meta property="og:url" content="https://fenraven.github.io/">
 <meta property="og:image" content="https://fenraven.github.io/assets/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Alegreya+Sans:wght@400;500;700&family=Griffy&display=swap">
-<link rel="preload" as="image" href="assets/logo.webp">
-<link rel="preload" as="image" href="assets/elder-storm.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="preload" as="image" href="/assets/logo.webp">
 <script>
-/* Google Analytics. Cookies wait for consent in Europe and the UK; elsewhere they are on until the visitor declines. */
-window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
-var GA_CHOICE = null;
-try { GA_CHOICE = localStorage.getItem('fen-analytics'); } catch (e) {}
-gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-  region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
-if (GA_CHOICE) gtag('consent', 'update', { analytics_storage: GA_CHOICE === 'yes' ? 'granted' : 'denied' });
-gtag('js', new Date());
-gtag('config', 'G-F44F0BBJ8K');
-function track(name, params) { try { gtag('event', name, params || {}); } catch (e) {} }
+/* old links to sections that now have their own pages */
+(function () { var h = location.hash, to = { '#ashen-dynasty': '/games/ashen-dynasty/', '#dragons': '/games/ashen-dynasty/#dragons', '#darkness': '/games/inexo/', '#inexo': '/games/inexo/' }[h]; if (to) location.replace(to); })();
 </script>
+<script src="/assets/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F44F0BBJ8K"></script>
-<style>
-/* Layout: the logo hangs over a night fen like a moon of its own; below it one left-aligned reading column,
-   a lit stage for the dragons, and an ember-lit band for the game. Black and gold come from the logo itself. */
-:root {
-  color-scheme: dark;
-  --night: #040606;       /* the logo's own black */
-  --char: #0b1012;        /* raised surfaces */
-  --smoke: #1d2427;       /* rules, borders */
-  --silver: #e2dccf;      /* headings: the logo's lettering */
-  --mist: #aab2ae;        /* body text */
-  --gold: #c99449;        /* the ring and stars */
-  --gold-hi: #f2c879;
-  --ember: #e0703a;       /* Ashen Dynasty */
-  --ash: #150b09;
-  --ash-rule: #46241b;
-  --ash-text: #e3cbbb;
-  --display: "Cinzel", "Trajan Pro", "Times New Roman", serif;
-  --accent: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
-  --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
-  --step--1: 0.95rem;
-  --step-0: 1.125rem;
-  --step-1: 1.4rem;
-  --step-2: clamp(1.75rem, 4vw, 2.4rem);
-  --step-3: clamp(2.2rem, 6vw, 3.6rem);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--night);
-  color: var(--mist);
-  font-family: var(--body);
-  font-size: var(--step-0);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-img { max-width: 100%; display: block; }
-.wrap {
-  max-width: 70rem;
-  margin-inline: auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-}
-h1, h2, h3 { color: var(--silver); text-wrap: balance; margin: 0; font-weight: 600; }
-h2 { font-family: var(--display); font-size: var(--step-2); line-height: 1.15; letter-spacing: 0.02em; }
-h3 { font-family: var(--display); font-size: var(--step-1); line-height: 1.2; letter-spacing: 0.02em; }
-p { margin: 0; max-width: 36em; }
-a { color: var(--gold-hi); text-underline-offset: 0.2em; }
-:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
-.sub { font-family: var(--accent); font-style: italic; font-size: 1.35em; color: var(--gold); line-height: 1.3; }
-
-/* ---------- top bar ---------- */
-.top {
-  position: absolute; inset: 0 0 auto 0; z-index: 3;
-  padding-block: calc(0.9rem + env(safe-area-inset-top, 0px)) 0.9rem;
-}
-.top .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; align-items: center; justify-content: space-between; }
-.mark { display: flex; align-items: center; gap: 0.65rem; color: var(--silver); text-decoration: none; font-family: var(--display); font-weight: 600; letter-spacing: 0.08em; }
-.mark img { width: 2.4rem; height: 2.4rem; border-radius: 50%; }
-.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.nav a { color: var(--silver); text-decoration: none; padding-block: 0.2rem; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
-.nav a:hover { color: var(--gold-hi); border-bottom-color: var(--gold); }
-
-/* ---------- hero ---------- */
-.hero { position: relative; overflow: hidden; background: var(--night); min-height: clamp(34rem, 100svh, 56rem); display: grid; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-in {
-  position: relative; align-self: center; justify-self: center;
-  display: grid; justify-items: center; gap: 0.75rem; text-align: center;
-  padding-block: 6rem 4rem;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-}
-.logo { position: relative; width: min(30rem, 82vw); aspect-ratio: 1; max-width: 100%; }
-.logo img { width: 100%; height: 100%; mix-blend-mode: lighten; animation: rise 1.8s cubic-bezier(.2,.7,.2,1) 0.2s both; }
-.logo::after { /* one gold glint across the lettering after it rises */
-  content: ""; position: absolute; inset: 62% 6% 14% 6%; pointer-events: none;
-  background: linear-gradient(100deg, transparent 35%, rgba(255,226,160,.55) 50%, transparent 65%) no-repeat;
-  background-size: 250% 100%; background-position: 130% 0;
-  mix-blend-mode: screen; animation: glint 1.4s ease-in-out 1.7s both;
-  -webkit-mask: radial-gradient(closest-side, #000 70%, transparent);
-          mask: radial-gradient(closest-side, #000 70%, transparent);
-}
-@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes glint { from { background-position: 130% 0; opacity: 1; } to { background-position: -30% 0; opacity: 1; } }
-.hero-in p { color: var(--silver); font-size: 1.15rem; max-width: 30em; animation: fadein 1.2s ease 1.2s both; }
-@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-.cue { margin-top: 1.25rem; display: inline-flex; gap: 0.6rem; align-items: center; color: var(--gold); text-decoration: none; font-family: var(--display); letter-spacing: 0.12em; font-size: 0.9rem; animation: fadein 1.2s ease 1.6s both; }
-.cue svg { width: 1rem; height: 1rem; animation: bob 2.4s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(4px); } }
-
-/* ---------- studio ---------- */
-.studio { padding-block: clamp(4rem, 9vw, 7rem); }
-.studio .wrap { display: grid; gap: 2.5rem 4.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-.say { display: grid; gap: 1.1rem; align-content: start; min-width: 0; }
-.vows { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; min-width: 0; }
-.vows li { padding-block: 1.1rem; border-top: 1px solid var(--smoke); display: grid; grid-template-columns: 1.5rem 1fr; gap: 0 0.9rem; }
-.vows li:last-child { border-bottom: 1px solid var(--smoke); }
-.vows svg { width: 1.1rem; height: 1.1rem; margin-top: 0.45rem; fill: var(--gold); }
-.vows strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--silver); line-height: 1.3; margin-bottom: 0.2rem; letter-spacing: 0.02em; }
-
-/* ---------- dragons ---------- */
-.dragons { padding-block: 0 clamp(4rem, 9vw, 7rem); }
-.dragons-head { display: grid; gap: 0.6rem; margin-bottom: 2rem; }
-.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
-.tab {
-  font: 600 0.95rem var(--display); letter-spacing: 0.06em; color: var(--mist); cursor: pointer;
-  background: transparent; border: 1px solid var(--smoke); border-radius: 99px; padding: 0.5rem 1.05rem;
-  display: inline-flex; align-items: center; gap: 0.55rem; transition: color .2s, border-color .2s, background .2s;
-}
-.tab i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-.tab:hover { color: var(--silver); border-color: var(--gold); }
-.tab[aria-selected="true"] { color: var(--night); background: var(--silver); border-color: var(--silver); }
-.stage { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); border: 1px solid var(--smoke); background: var(--char); }
-.stage canvas { width: 100%; aspect-ratio: 3 / 2; display: block; background: #020303; max-width: 100%; }
-.lore { padding: clamp(1.5rem, 4vw, 2.75rem); display: grid; gap: 0.9rem; align-content: center; min-width: 0; }
-.lore .sub { font-size: 1.3rem; }
-.lore .fact { border-top: 1px solid var(--smoke); padding-top: 0.9rem; font-size: var(--step--1); color: var(--mist); }
-.lore .fact b { color: var(--silver); font-weight: 500; }
-
-/* ---------- game band ---------- */
-.game { position: relative; overflow: hidden; background: var(--ash); color: var(--ash-text); padding-block: clamp(4rem, 9vw, 7rem); border-block: 1px solid var(--ash-rule); }
-.game canvas.embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.game .wrap { position: relative; }
-.game a { color: var(--ember); }
-.game-head { display: grid; gap: 1rem; }
-.game-head h2 { font-size: var(--step-3); line-height: 1.05; }
-.titlerow { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
-.titlerow img { width: clamp(3.5rem, 9vw, 5.5rem); height: auto; border-radius: 22%; box-shadow: 0 0 0 1px var(--ash-rule), 0 0 34px rgba(176,70,255,.35); }
-.testers { font-size: var(--step--1); max-width: 40em; }
-.mail { color: #f3e3d6; font-weight: 500; user-select: all; overflow-wrap: anywhere; }
-.copy { font: 500 0.85rem var(--body); color: var(--ember); background: none; border: 1px solid var(--ash-rule); border-radius: 3px; padding: 0.1rem 0.5rem; cursor: pointer; margin-left: 0.2rem; }
-.copy:hover { border-color: var(--ember); }
-.game-head .sub { color: var(--ember); font-size: 1.6rem; }
-.game-head .hook { font-family: var(--accent); font-style: italic; font-size: 1.5rem; line-height: 1.35; color: #f3e3d6; max-width: 30em; }
-.play {
-  justify-self: start; display: inline-flex; align-items: center; gap: 0.7rem;
-  border: 1px solid var(--ember); color: var(--ash-text); background: rgba(224,112,58,.08);
-  padding: 0.6rem 1.1rem 0.6rem 0.9rem; border-radius: 10px; font-weight: 500;
-}
-.play svg { width: 1.4rem; height: 1.4rem; flex: none; }
-.play small { display: block; font-size: 0.8rem; color: var(--ember); letter-spacing: 0.04em; line-height: 1.2; }
-.play span { line-height: 1.25; }
-.game-body { margin-top: 3rem; display: grid; gap: 2.5rem 4.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); align-items: start; }
-.feats { margin: 0; display: grid; gap: 1.5rem; min-width: 0; }
-.feats dt { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: #f3e3d6; line-height: 1.3; letter-spacing: 0.02em; }
-.feats dd { margin: 0.25rem 0 0; max-width: 34em; }
-
-/* the chronicle */
-.chron { background: rgba(10,4,3,.75); border: 1px solid var(--ash-rule); padding: 1.6rem; min-width: 0; display: grid; gap: 1rem; backdrop-filter: blur(2px); }
-.chron h3 { color: #f3e3d6; }
-.now { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; align-items: center; }
-.crownbox { grid-row: span 3; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 1px solid var(--ash-rule); display: grid; place-items: center; background: radial-gradient(circle, rgba(242,200,121,.18), transparent 70%); }
-.crownbox svg { width: 2rem; height: 2rem; fill: var(--gold-hi); }
-.crownbox.pass svg { animation: crown 1.1s cubic-bezier(.3,.7,.3,1); }
-@keyframes crown { 0% { transform: translateY(0) rotate(0); opacity: 1; } 35% { transform: translateY(-18px) rotate(-12deg); opacity: 0; } 36% { transform: translateY(18px) rotate(10deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
-.crownbox.pass { animation: flare 1.1s ease; }
-@keyframes flare { 40% { box-shadow: 0 0 0 0 rgba(242,200,121,0); } 60% { box-shadow: 0 0 28px 6px rgba(242,200,121,.45); } 100% { box-shadow: 0 0 0 0 rgba(242,200,121,0); } }
-.now span { font-variant-numeric: tabular-nums; color: #f3e3d6; font-size: 1rem; }
-.now b { font-weight: 500; color: var(--ember); }
-.chron ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-.chron li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.75rem; animation: fadein .5s ease; }
-.chron li span:first-child { font-variant-numeric: tabular-nums; color: var(--ember); }
-.chron li span:last-child { min-width: 0; }
-.chron li:not(:first-child) { opacity: 0.6; animation: none; }
-.chron button {
-  justify-self: start; font: 600 1rem var(--display); letter-spacing: 0.06em; cursor: pointer;
-  background: var(--ember); color: #1a0a06; border: 0; padding: 0.7rem 1.35rem; border-radius: 3px; transition: background .2s, transform .1s;
-}
-.chron button:hover { background: #f08a55; }
-.chron button:active { transform: translateY(1px); }
-.chron small { font-size: 0.9rem; opacity: 0.75; }
-
-/* ---------- foot ---------- */
-.foot { padding-block: 3rem calc(3rem + env(safe-area-inset-bottom, 0px)); }
-.foot .wrap { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; justify-content: space-between; align-items: center; font-size: var(--step--1); }
-.foot .mark img { width: 3rem; height: 3rem; }
-.foot p { max-width: none; }
-.foot .founder { font-family: var(--display); color: var(--silver); letter-spacing: 0.04em; }
-.mail-foot { color: var(--silver); user-select: all; }
-.foot details { flex-basis: 100%; border-top: 1px solid var(--smoke); padding-top: 1rem; }
-.foot summary { cursor: pointer; color: var(--silver); width: fit-content; }
-.foot details p { margin-top: 0.6rem; max-width: 46em; }
-.notice {
-  position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
-  padding-block: 0.9rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  background: rgba(11,16,18,.96); border-top: 1px solid var(--smoke); backdrop-filter: blur(6px);
-}
-.notice .in { max-width: 70rem; margin-inline: auto; display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: space-between; font-size: var(--step--1); }
-.notice p { max-width: 44em; }
-.notice .btns { display: flex; gap: 0.6rem; }
-.notice button { font: 600 0.95rem var(--body); cursor: pointer; border-radius: 3px; padding: 0.5rem 1.1rem; border: 1px solid var(--gold); }
-.notice .yes { background: var(--gold); color: var(--night); }
-.notice .no { background: transparent; color: var(--silver); border-color: var(--smoke); }
-.linkish { font: inherit; color: var(--gold-hi); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-
-
-/* ---- The Darkness Has a Job: candlelight on black ---- */
-.game.dark { background: #0a0a0b; border-block-color: #1c1c1e; color: #a7a49c; }
-.game.dark a { color: #e8d9b8; }
-.game.dark .game-head .sub { color: #e8d9b8; }
-.game.dark .game-head .hook { color: #f4ecdc; }
-.game.dark .feats dt { color: #f4ecdc; }
-.inexo-logo { font-family: "Griffy", var(--accent); font-weight: 400; letter-spacing: 0.01em; font-size: 1.35em; line-height: 1; }
-.inexo-logo small { display: block; font-family: var(--accent); font-style: italic; font-size: 0.42em; letter-spacing: 0.02em; color: var(--gold); opacity: .9; margin-top: .2em; }
-.mascot { display: flex; gap: 1.1rem; align-items: center; margin: 1.4rem 0 0.4rem; padding: 0.9rem; border: 1px solid #2a2a2c; border-radius: 18px; background: rgba(120,90,200,.06); }
-.mascot img { width: 6.5rem; height: auto; border-radius: 22%; box-shadow: 0 0 30px rgba(140,100,255,.3); }
-.mascot p { margin: 0; }
-.shots .crew img { border-radius: 14px; }
-.game.dark .titlerow img { box-shadow: 0 0 0 1px #2a2a2c, 0 0 34px rgba(232,217,184,.22); }
-.game.dark .play small { color: #e8d9b8; }
-.game.dark canvas.motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.shots { display: grid; gap: 0.9rem; min-width: 0; }
-.shots figure { margin: 0; }
-.shots img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px #232325; background: #000; }
-.shots figcaption { font-family: var(--accent); font-style: italic; color: #e8d9b8; font-size: 1.1rem; margin-top: 0.4rem; }
-.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
-.thumbs button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; opacity: 0.55; transition: opacity .2s; }
-.thumbs button img { border-radius: 8px; }
-.thumbs button[aria-pressed="true"], .thumbs button:hover, .thumbs button:focus-visible { opacity: 1; outline: 1px solid #e8d9b8; outline-offset: 2px; }
-.shots .crew { margin-top: 1rem; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto; }
-}
-</style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top"><img src="assets/emblem.webp" alt="" width="40" height="40">Fenraven</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#studio">Studio</a>
-      <a href="#dragons">Dragons</a>
-      <a href="#ashen-dynasty">Ashen Dynasty</a>
-      <a href="#darkness">Inexo</a>
+    <a class="mark" href="/"><img src="/assets/emblem-112.webp" alt="" width="40" height="40">Fenraven</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#studio">Studio</a>
+      <a href="/games/ashen-dynasty/">Ashen Dynasty</a>
+      <a href="/games/inexo/">Inexo</a>
     </nav>
   </div>
 </header>
@@ -284,9 +46,9 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
 <section class="hero" id="top">
   <canvas id="fen" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <h1 class="logo"><img src="assets/logo.webp" alt="Fenraven Studio" width="960" height="960"></h1>
+    <h1 class="logo"><img src="/assets/logo.webp" alt="Fenraven Studio" width="960" height="960"></h1>
     <p>An independent game studio making worlds for your phone: a kingdom of dragons and heirs, and a shadow creature with one job to do.</p>
-    <a class="cue" href="#ashen-dynasty">Meet our first game
+    <a class="cue" href="#games">Meet our games
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
     </a>
   </div>
@@ -298,128 +60,41 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
       <div class="say">
         <h2>Small studio, long games</h2>
         <p>Fenraven makes games for people who like to come back to the same world for months. A kingdom you start today should still be yours, and still be interesting, three rulers later.</p>
-        <p>Right now there are two: <a href="#ashen-dynasty">Ashen Dynasty: Dragons &amp; Heirs</a>, a dynasty strategy game, and <a href="#darkness">Inexo: The Darkness Has a Job</a>, a quiet stealth puzzle about a shadow that only wants the lights off.</p>
+        <p>Right now there are two, each with its own page: <a href="/games/ashen-dynasty/">Ashen Dynasty: Dragons &amp; Heirs</a>, a dynasty strategy game, and <a href="/games/inexo/">Inexo: The Darkness Has a Job</a>, a quiet stealth puzzle about a shadow that only wants the lights off.</p>
       </div>
       <ul class="vows">
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg><div><strong>Your save stays with you</strong>The whole kingdom runs on your phone, so you can rule on a train, on a plane or with no signal at all.</div></li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg><div><strong>Fair to play</strong>In Ashen Dynasty every dragon, rank and realm can be earned by playing. The Darkness Has a Job is one honest price, with no ads, and the first hour is free to try.</div></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg><div><strong>Fair to play</strong>In Ashen Dynasty every dragon, rank and realm can be earned by playing. Inexo is one honest price, with no ads, and the first hour is free to try.</div></li>
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg><div><strong>Built from player feedback</strong>Each release starts with a list of what players told us after the last one.</div></li>
       </ul>
     </div>
   </section>
 
-  <section class="dragons" id="dragons">
+  <section class="games" id="games">
     <div class="wrap">
-      <div class="dragons-head">
-        <h2>Seven dragons. One egg.</h2>
-        <p>Every ruler starts with the egg their father left behind. Raise it through every stage and it becomes an elder: wreathed in its own element, eyes burning, breath ready for war. These are the elders, flying exactly as they do in the game.</p>
+      <div class="games-head">
+        <h2>Our games</h2>
+        <p>Each game has its own page, with everything about it in one place.</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Dragons">
-        <button class="tab" role="tab" id="t-storm" aria-controls="lore" aria-selected="true" style="--c:#5aa0ff" data-k="storm"><i></i>Tempest Drake</button>
-        <button class="tab" role="tab" id="t-ember" aria-controls="lore" aria-selected="false" tabindex="-1" style="--c:#ff7a1a" data-k="ember"><i></i>Emberwing Drake</button>
-        <button class="tab" role="tab" id="t-obsidian" aria-controls="lore" aria-selected="false" tabindex="-1" style="--c:#b046ff" data-k="obsidian"><i></i>Obsidian Ravager</button>
-        <button class="tab" role="tab" id="t-bone" aria-controls="lore" aria-selected="false" tabindex="-1" style="--c:#46e65a" data-k="bone"><i></i>Gravebone Wyrm</button>
-        <button class="tab" role="tab" id="t-lung" aria-controls="lore" aria-selected="false" tabindex="-1" style="--c:#50e2ce" data-k="lung"><i></i>Crimson Goldwing</button>
-        <button class="tab" role="tab" id="t-king" aria-controls="lore" aria-selected="false" tabindex="-1" style="--c:#ffc428" data-k="king"><i></i>The Dragon King</button>
-        <button class="tab" role="tab" id="t-ancient" aria-controls="lore" aria-selected="false" tabindex="-1" style="--c:#e8161e" data-k="ancient"><i></i>Ancient Bloodwyrm</button>
-        <button class="tab" role="tab" id="t-phoenix" aria-controls="lore" aria-selected="false" tabindex="-1" style="--c:#f2c879" data-k="phoenix"><i></i>Phoenix</button>
-      </div>
-      <div class="stage">
-        <canvas id="beast" role="img" aria-label="The elder Tempest Drake in flight, wreathed in blue lightning."></canvas>
-        <div class="lore" id="lore" role="tabpanel" aria-labelledby="t-storm" aria-live="polite">
-          <h3 id="l-name">Tempest Drake</h3>
-          <p class="sub" id="l-epi">Lair: the Thunder Spire</p>
-          <p id="l-text">Lightning runs in its veins and crackles from its jaws when it roars. As an elder it flies inside its own storm, and its breath is a living bolt.</p>
-          <p class="fact" id="l-fact"><b>Elder aura:</b> blue lightning. Grown, it carries its rider above the clouds.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="game" id="ashen-dynasty">
-    <canvas class="embers" id="embers" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="game-head">
-        <div class="titlerow"><img src="assets/ashen-icon.webp" alt="" width="88" height="88"><h2>Ashen Dynasty</h2></div>
-        <p class="sub">Dragons &amp; Heirs</p>
-        <p class="hook">Your father is dead. His estate, his enemies and his last dragon egg are now yours.</p>
-        <p>Hatch the egg, raise a dragon that will one day blot out the sun, and build a house that rules long after you are gone. Every choice you make is inherited by your children, and theirs.</p>
-        <div class="play" aria-label="In closed testing, coming soon on Google Play">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4L14.4 12z" fill="#e0703a"/><path d="M14.4 12 4 2.8l13.6 6.3z" fill="#f2c879"/><path d="M14.4 12 4 21.2l13.6-6.3z" fill="#c99449"/><path d="m17.6 9.1-3.2 2.9 3.2 2.9 3.4-1.9c.9-.5.9-1.5 0-2z" fill="#e3cbbb"/></svg>
-          <span><small>In closed testing now</small>Coming soon to Google Play</span>
-        </div>
-      </div>
-
-      <div class="game-body">
-        <dl class="feats">
-          <div><dt>Raise a legend from the egg</dt><dd>Hatch the egg your father left, feed it and grow it stage by stage until it becomes an elder: wreathed in fire, lightning or soul-flame, eyes burning, breathing on the downbeat of its wings. Seven dragons to raise, and a phoenix that comes only to worthy rulers.</dd></div>
-          <div><dt>Fly your dragon yourself</dt><dd>Climb into the saddle and take to the sky in first person. Soar over your lands, then dive and breathe fire on the armies below.</dd></div>
-          <div><dt>Win wars with your head</dt><dd>Gather your war council, set your spearmen, shields and archers across three lanes and fight it out round by round. Every one of the realm's peoples, from vikings and samurai to elves, orcs, giants and demons, marches with its own troops.</dd></div>
-          <div><dt>A realm that never sleeps</dt><dd>Lords go to war with each other and beg you to back a side. Refugees arrive, sellswords offer their blades, beasts stalk the villages, and a rival house rises alongside yours, racing you to the crown.</dd></div>
-          <div><dt>A dynasty that outlives you</dt><dd>Marry, raise children and choose your heir. Years pass, rulers grow old and die, and the crown passes on with new strengths and flaws. Hand conquered lands to your children and paint your own face onto your ruler's portrait.</dd></div>
-          <div><dt>Become Sovereign of the World</dt><dd>Six realms and eighty seats of power. Raid, besiege and bend lords into vassals as you climb from landholder to Emperor, then make a last stand for the crown of the whole world and the Dragon King's egg.</dd></div>
-          <div><dt>Ride out in your own colours</dt><dd>Your knight leads your retinue on horse and on dragonback. Earn armours as your titles rise, from the Holy Crusader to the Phantom Knight, or pick a Samurai, Frostborn or Infernal look in the shop.</dd></div>
-          <div><dt>Always something new</dt><dd>Thirty-day seasons, weekend events like the Dragon Moon and the Grand Tourney, and the Hall of Houses, where your dynasty is ranked against the realm's mightiest. Your kingdom lives on your phone, so you can play anywhere, even offline.</dd></div>
-        </dl>
-
-        <div class="chron">
-          <h3>Try a hundred years of it</h3>
-          <div class="now">
-            <div class="crownbox" id="c-crown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l1-11-5.5 4L12 4 7.5 11 2 7zM3 20h18v2H3z"/></svg></div>
-            <span>Ruler <b id="c-ruler">You</b></span>
-            <span>Age <b id="c-age">24</b></span>
-            <span>Rulers so far <b id="c-gen">1</b></span>
+      <div class="cards">
+        <article class="card ashen">
+          <img src="/games/ashen-dynasty/assets/card.webp" alt="The Obsidian Ravager, a crystal-scaled dragon, over a violet night" width="800" height="391" loading="lazy">
+          <div class="card-in">
+            <h3><img src="/games/ashen-dynasty/assets/ashen-icon.webp" alt="" width="42" height="42"><a href="/games/ashen-dynasty/">Ashen Dynasty</a></h3>
+            <p class="sub">Dragons &amp; Heirs</p>
+            <p>Raise a dragon from the egg, rule a dynasty that outlives you and claim the world. A strategy game for Android.</p>
+            <p class="status">In closed testing &middot; coming soon to Google Play</p>
           </div>
-          <ol id="c-log" aria-live="polite"></ol>
-          <button type="button" id="c-go">Let the years pass</button>
-          <small>A toy version of succession in the game. Names and fates here are rolled at random.</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="game dark" id="darkness">
-    <canvas class="motes" id="motes" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="game-head">
-        <div class="titlerow"><img src="assets/darkness/icon.webp" alt="" width="88" height="88"><h2 class="inexo-logo">Inexo<small>The Darkness Has a Job</small></h2></div>
-        <p class="sub">A shadow in a building full of lights</p>
-        <p class="hook">The building never turns its lights off. You are Inexo, the shadow that has to get out anyway.</p>
-        <p>Drag lamps along their rails, push crates into the beams, pull levers and slip past patrolling robots. The light is the danger: stay in the dark and keep moving. A moody, side-on stealth puzzle built for one thumb on each side of your phone.</p>
-        <div class="play" aria-label="In closed testing on Google Play, first hour free">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4L14.4 12z" fill="#8a8578"/><path d="M14.4 12 4 2.8l13.6 6.3z" fill="#e8d9b8"/><path d="M14.4 12 4 21.2l13.6-6.3z" fill="#b9ad93"/><path d="m17.6 9.1-3.2 2.9 3.2 2.9 3.4-1.9c.9-.5.9-1.5 0-2z" fill="#f4ecdc"/></svg>
-          <span><small>Try the first hour free</small>In closed testing on Google Play</span>
-        </div>
-        <div class="mascot"><img src="assets/darkness/mascot.webp" alt="Inexo, a small horned shadow with big glowing eyes, peeking over a wall under a lantern" width="640" height="640" loading="lazy"><p><strong>Meet Inexo.</strong> Two curved horns, two glowing eyes and a lot of curiosity about lamps, which never ends well.</p></div>
-      </div>
-
-      <div class="game-body">
-        <dl class="feats">
-          <div><dt>150 levels, 15 chapters</dt><dd>From the empty offices After Hours to the rooftop of the Night Manager. Every chapter adds a new idea: timers, turrets, drones, black water, fire with sprinklers, steam vents and lightning that lights every room at once.</dd></div>
-          <div><dt>Thirteen places to hide</dt><dd>Offices, archives, labs and server halls, a flooded basement, the furnace, storm floors, a jungle greenhouse, frozen cold storage, a sunken underwater floor, the rooftop and the core. Each one has its own objects: bushes and logs, ice blocks, treasure chests, anglerfish, giant fireflies and searchlights.</dd></div>
-          <div><dt>Robots that keep their routes</dt><dd>Watchers walk the same paths every night. The Mk II glances over its shoulder. Drones light the floor beneath them. Learn the pattern, then move.</dd></div>
-          <div><dt>A home in the dark</dt><dd>Between levels, your creature lives on the home screen. It wanders, naps, thinks, talks to you and sometimes reaches into the lamplight to see what happens. Unlock eight rooms for it, from a night office to a sunken bunker.</dd></div>
-          <div><dt>Fourteen creatures</dt><dd>Start as Inexo and unlock new shadows by finishing levels, earning stars and finding candles: a janitor with a mop, an owl, a knight with a shield, a candle-bodied Wick, an ink wyrm and a lamp moth.</dd></div>
-          <div><dt>Stars for stealth</dt><dd>Five stars per level, for staying unseen and finding the candle hidden in every room. No timers in the main game, so you can take each room at your own pace.</dd></div>
-          <div><dt>Something every day</dt><dd>A Daily Challenge puts one level against the clock, with a streak bonus, and Daily Gifts reward coming back. Every sound is made for the game, and it plays fully offline, with no ads.</dd></div>
-        </dl>
-
-        <div class="shots">
-          <figure class="main"><img id="d-shot" src="assets/darkness/office.webp" alt="The shadow creature hiding in a dark office while a lamp lights the room." width="1280" height="600" loading="lazy"><figcaption id="d-cap">After Hours: the offices</figcaption></figure>
-          <div class="thumbs" role="group" aria-label="Environments">
-            <button type="button" aria-pressed="true" data-src="office" data-cap="After Hours: the offices"><img src="assets/darkness/office.webp" alt="Offices" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="home" data-cap="Home: Inexo has something to say"><img src="assets/darkness/home.webp" alt="Home screen, night office" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="home-greenhouse" data-cap="Home: curious about the light"><img src="assets/darkness/home-greenhouse.webp" alt="Home screen, greenhouse" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="basement" data-cap="Flooded Basement: black water"><img src="assets/darkness/basement.webp" alt="Flooded basement" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="furnace" data-cap="The Furnace: fire and sprinklers"><img src="assets/darkness/furnace.webp" alt="Furnace" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="storm" data-cap="Storm Floors: hide before the lightning"><img src="assets/darkness/storm.webp" alt="Storm floors" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="frozen" data-cap="Cold Storage: ice and snow"><img src="assets/darkness/frozen.webp" alt="Frozen cold storage" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="underwater" data-cap="The Sunken Floor: anglerfish and bubbles"><img src="assets/darkness/underwater.webp" alt="Underwater floor" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="jungle" data-cap="The Overgrowth: a jungle greenhouse"><img src="assets/darkness/jungle.webp" alt="Jungle greenhouse" loading="lazy" width="1280" height="600"></button>
-            <button type="button" aria-pressed="false" data-src="rooftop" data-cap="The Night Manager: the rooftop"><img src="assets/darkness/rooftop.webp" alt="Rooftop" loading="lazy" width="1280" height="600"></button>
+        </article>
+        <article class="card inexo">
+          <img src="/games/inexo/assets/card.webp" alt="Inexo, a small horned shadow with glowing eyes, under a hanging lantern" width="800" height="391" loading="lazy">
+          <div class="card-in">
+            <h3><img src="/games/inexo/assets/icon.webp" alt="" width="42" height="42"><a href="/games/inexo/">Inexo</a></h3>
+            <p class="sub">The Darkness Has a Job</p>
+            <p>A quiet stealth puzzle about a shadow in a building full of lights. 150 levels, one honest price, no ads.</p>
+            <p class="status">In closed testing on Google Play &middot; first hour free</p>
           </div>
-          <figure class="crew"><img src="assets/darkness/creatures-m.webp" alt="All fourteen shadow creatures, each on its own card: Inexo, Night Janitor, Site Shadow, Strider, Night Owl, Lantern Thief, Puddle, Ember, Raincoat, Gloom Knight, The Overseer, Wick, Ink Wyrm and Lamp Moth." width="1008" height="1400" loading="lazy"><figcaption>All fourteen shadows</figcaption></figure>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -427,13 +102,13 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
 
 <footer class="foot">
   <div class="wrap">
-    <a class="mark" href="#top"><img src="assets/emblem.webp" alt="" width="48" height="48">Fenraven Studio</a>
+    <a class="mark" href="/"><img src="/assets/emblem-112.webp" alt="" width="48" height="48">Fenraven Studio</a>
     <p><span class="founder">Founded by Imrul Kayes Emon</span><br>Contact: <span class="mail-foot">fenravenstudio@gmail.com</span><br>&copy; 2026 Fenraven Studio. Ashen Dynasty: Dragons &amp; Heirs and Inexo: The Darkness Has a Job are Fenraven games.<br><small>Phoenix bird model by NORBERTO-3D, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></p>
     <details id="privacy">
       <summary>Privacy</summary>
-      <p>This site uses Google Analytics to count visits and see which parts of the page people use, such as which beast they look at. Google Analytics uses cookies and receives your approximate location, device type and the pages you view. It does not tell us who you are, and we do not sell or share this data. The site has no accounts and stores nothing else about you.</p>
+      <p>This site uses Google Analytics to count visits and see which parts of the page people use. Google Analytics uses cookies and receives your approximate location, device type and the pages you view. It does not tell us who you are, and we do not sell or share this data. The site has no accounts and stores nothing else about you.</p>
       <p>You can change your choice at any time: <button type="button" id="ga-reset" class="linkish">show the cookie choice again</button>.</p>
-      <p>For the games themselves, see the <a href="privacy.html">Ashen Dynasty privacy policy</a> and the <a href="privacy-darkness.html">Inexo privacy policy</a>.</p>
+      <p>For the games themselves, see the <a href="/games/ashen-dynasty/privacy.html">Ashen Dynasty privacy policy</a> and the <a href="/games/inexo/privacy.html">Inexo privacy policy</a>.</p>
     </details>
   </div>
 </footer>
@@ -445,470 +120,8 @@ a { color: var(--gold-hi); text-underline-offset: 0.2em; }
   </div>
 </div>
 
-<script>
-var STILL = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var HOVER = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
-function fit(cv) {
-  var dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
-  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-  var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { c: c, w: w, h: h };
-}
-/* run fn(t) every frame while el is on screen */
-function loop(el, fn) {
-  var on = false, raf = 0;
-  function frame(ms) { fn(ms / 1000); if (on) raf = requestAnimationFrame(frame); }
-  if (STILL) { fn(4); return function () { fn(4); }; }
-  new IntersectionObserver(function (es) {
-    var vis = es[0].isIntersecting;
-    if (vis && !on) { on = true; raf = requestAnimationFrame(frame); }
-    if (!vis) { on = false; cancelAnimationFrame(raf); }
-  }).observe(el);
-  return function () {};
-}
-
-/* ---------- game art ---------- */
-/* elder flight sheets from the game: 20 frames, 8 columns, 460 px wide frames with room for the aura */
-var ELDERS = { storm: 412, ember: 432, obsidian: 420, bone: 410, lung: 440, king: 428, ancient: 426 };
-var ART = {};
-function elderArt(k) {   /* full-size sheet for the showcase, loaded when first shown */
-  if (!ART[k]) { var im = new Image(); im.src = 'assets/elder-' + k + '.webp'; ART[k] = im; }
-  return ART[k];
-}
-/* flight sprite sheets from the game: frame size, frame count, columns, frames per second */
-var FLYERS = { phoenix: { fw: 206, fh: 216, n: 8, cols: 8, fps: 9.61, src: 'assets/fly-phoenix.webp' } };
-Object.keys(ELDERS).forEach(function (k) { FLYERS[k] = { fw: 230, fh: ELDERS[k] / 2, n: 20, cols: 8, fps: 7.14, src: 'assets/fly-elder-' + k + '.webp' }; });
-Object.keys(FLYERS).forEach(function (k) { var im = new Image(); im.src = FLYERS[k].src; FLYERS[k].img = im; });
-var PHX = FLYERS.phoenix.img;
-function ready(im) { return im.complete && im.naturalWidth > 0; }
-/* elder breath, as in the game: its own small sheet, one picture per flight frame at a fixed spot,
-   shown only on some downstrokes (never three beats in a row, never more than two quiet beats) */
-var BREATH = {"ember":{"x":365,"y":178,"w":78,"h":52,"down":[0.0,0.0,0.55,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"king":{"x":347,"y":185,"w":74,"h":46,"down":[0.0,0.0,0.55,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"obsidian":{"x":360,"y":195,"w":70,"h":54,"down":[0.0,0.0,0.55,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"storm":{"x":352,"y":176,"w":72,"h":56,"down":[0.0,0.0,0.55,1.0,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"bone":{"x":375,"y":173,"w":74,"h":60,"down":[0.0,0.0,0.55,1.0,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"lung":{"x":291,"y":130,"w":96,"h":36,"down":[0.0,0.0,0.55,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"ancient":{"x":373,"y":185,"w":72,"h":60,"down":[0.0,0.0,0.55,1.0,1.0,1.0,1.0,0.8,0.45,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}};
-var BIMG = {};
-Object.keys(BREATH).forEach(function (k) { var im = new Image(); im.src = 'assets/breath-' + k + '.webp'; BIMG[k] = im; });
-function newBreather() { return { last: -1, on: Math.random() < 0.5, streak: 0, gap: 0 }; }
-function breathe(c, st, k, f, x0, y0, s) {   /* frame f of dragon k drawn at x0,y0, s pixels per sheet pixel */
-  var B = BREATH[k], im = BIMG[k];
-  if (!B || !ready(im)) return;
-  if (f < st.last) {
-    if (st.on) { st.streak++; st.gap = 0; st.on = st.streak < 3 && Math.random() < 0.45; }
-    else { st.gap++; st.streak = 0; st.on = st.gap >= 2 || Math.random() < 0.5; }
-  }
-  st.last = f;
-  var w = st.on ? B.down[f] : 0;
-  if (w < 0.01) return;
-  var a = c.globalAlpha; c.globalAlpha = a * w;
-  c.drawImage(im, f * B.w, 0, B.w, B.h, x0 + B.x * s, y0 + B.y * s, B.w * s, B.h * s);
-  c.globalAlpha = a;
-}
-
-/* ---------- hero: the night fen ---------- */
-(function () {
-  var cv = document.getElementById('fen'), hero = cv.parentNode, S, born = performance.now() / 1000;
-  var trees, reeds, ravens, mists, flies = [], stars;
-  var flight = null, nextFlight = 3, passes = 0, lastDir = Math.random() < 0.5 ? 1 : -1, queue = [];
-  function newFlight(age) {
-    if (!queue.length) {   // each dragon once, in a shuffled order, before any repeats
-      queue = Object.keys(ELDERS).sort(function () { return Math.random() - 0.5; });
-      if (passes > 0) queue.splice(1 + Math.floor(Math.random() * 5), 0, 'phoenix');
-    }
-    passes++;
-    lastDir = Math.random() < 0.7 ? -lastDir : lastDir;
-    var band = ['high', 'moon', 'low'][Math.floor(Math.random() * 3)];
-    var far = band === 'low';
-    return { br: newBreather(), k: queue.shift(), at: age, dur: (far ? 13 : 9) + Math.random() * 3, dir: lastDir, band: band,
-             climb: (Math.random() - 0.5) * 0.14, wob: Math.random() * 6.28,
-             scale: far ? 0.7 + Math.random() * 0.2 : 1 + Math.random() * 0.35, light: far ? 0.7 : 0.85 };
-  }
-  function build() {
-    var r = rng(11), W = S.w, H = S.h, i;
-    trees = []; for (i = 0; i <= 90; i++) trees.push(0.3 + r() * 0.7 * (r() > 0.75 ? 1 : 0.4));
-    reeds = []; var n = Math.round(W / 8);
-    for (i = 0; i < n; i++) reeds.push({ x: r() * W, h: 30 + r() * 110, lean: (r() - 0.5) * 0.5, ph: r() * 6.28, head: r() > 0.55 });
-    ravens = []; for (i = 0; i < 7; i++) ravens.push({ x: r() * 1.3 - 0.15, y: 0.1 + r() * 0.25, s: 6 + r() * 9, v: 0.01 + r() * 0.012, ph: r() * 6.28, fl: 5 + r() * 3 });
-    mists = []; for (i = 0; i < 7; i++) mists.push({ x: r(), y: 0.62 + r() * 0.2, w: 0.3 + r() * 0.45, v: (r() - 0.5) * 0.006, a: 0.05 + r() * 0.06 });
-    stars = []; for (i = 0; i < 120; i++) stars.push({ x: r(), y: r() * 0.55, s: r() * 1.2 + 0.2, ph: r() * 6.28 });
-    flies = []; for (i = 0; i < 18; i++) flies.push({ x: r() * W, y: H * (0.55 + r() * 0.4), vx: 0, vy: 0, ph: r() * 6.28, life: 1e9 });
-  }
-  function size() { S = fit(cv); build(); }
-  function raven(c, x, y, s, flap) {
-    var wy = Math.sin(flap) * s * 0.55;
-    c.beginPath(); c.moveTo(x - s, y - wy);
-    c.quadraticCurveTo(x - s * 0.45, y - wy * 0.3 - s * 0.28, x, y);
-    c.quadraticCurveTo(x + s * 0.45, y - wy * 0.3 - s * 0.28, x + s, y - wy);
-    c.quadraticCurveTo(x + s * 0.4, y - wy * 0.2 + s * 0.05, x + s * 0.12, y + s * 0.2);
-    c.lineTo(x - s * 0.3, y + s * 0.16);
-    c.quadraticCurveTo(x - s * 0.45, y - wy * 0.2 + s * 0.05, x - s, y - wy); c.fill();
-  }
-  function star4(c, x, y, r) {
-    c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r * 0.18, y - r * 0.18); c.lineTo(x + r * 0.6, y); c.lineTo(x + r * 0.18, y + r * 0.18);
-    c.lineTo(x, y + r); c.lineTo(x - r * 0.18, y + r * 0.18); c.lineTo(x - r * 0.6, y); c.lineTo(x - r * 0.18, y - r * 0.18); c.closePath(); c.fill();
-  }
-  var mouse = null;
-  if (HOVER) {
-    hero.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top, t: performance.now() }; });
-    hero.addEventListener('pointerleave', function () { mouse = null; });
-  }
-  function draw(t) {
-    var c = S.c, W = S.w, H = S.h, sc = Math.min(window.scrollY, H);
-    var age = STILL ? 9 : performance.now() / 1000 - born;
-    var hz = H * 0.68, i;
-    // sky
-    c.save(); c.translate(0, sc * 0.35);
-    var g = c.createLinearGradient(0, 0, 0, hz);
-    g.addColorStop(0, '#030505'); g.addColorStop(0.6, '#0a1513'); g.addColorStop(1, '#1d2d29');
-    c.fillStyle = g; c.fillRect(0, -sc, W, hz + sc);
-    for (i = 0; i < stars.length; i++) { var st = stars[i]; c.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.3 + st.ph)); c.fillStyle = '#e2dccf'; c.fillRect(st.x * W, st.y * hz, st.s, st.s); }
-    c.globalAlpha = 1;
-    // golden crescent moon, like the ring in the logo
-    var mx = W * 0.78, my = hz * 0.34, mr = Math.max(34, Math.min(W, H) * 0.075);
-    if (W < 640) { mx = W * 0.85; my = Math.max(150, hz * 0.27); mr = 24; }
-    var halo = c.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 6);
-    halo.addColorStop(0, 'rgba(242,200,121,0.22)'); halo.addColorStop(1, 'rgba(242,200,121,0)');
-    c.fillStyle = halo; c.fillRect(mx - mr * 6, my - mr * 6, mr * 12, mr * 12);
-    c.save(); c.beginPath(); c.arc(mx, my, mr, 0, 6.283); c.clip();
-    var mg = c.createLinearGradient(mx - mr, my - mr, mx + mr, my + mr); mg.addColorStop(0, '#f6d48a'); mg.addColorStop(1, '#a8742f');
-    c.fillStyle = mg; c.beginPath(); c.rect(mx - mr, my - mr, mr * 2, mr * 2); c.arc(mx + mr * 0.42, my - mr * 0.18, mr * 0.9, 0, 6.283); c.fill('evenodd');
-    c.restore();
-    c.fillStyle = '#f2c879'; c.globalAlpha = 0.7 + 0.3 * Math.sin(t * 2.1);
-    star4(c, mx - mr * 0.3, my - mr * 1.9, mr * 0.32 * (0.9 + 0.1 * Math.sin(t * 2.1)));
-    c.globalAlpha = 1;
-    // beasts from the game cross the sky: a different one each time, from either side, at different heights
-    if (!STILL && !flight && age >= nextFlight) flight = newFlight(age);
-    if (flight) {
-      var u = (age - flight.at) / flight.dur;
-      if (u >= 1) { flight = null; nextFlight = age + 7 + Math.random() * 9; }
-      else {
-        var F = FLYERS[flight.k], fx = flight.dir > 0 ? -0.15 * W + u * W * 1.3 : 1.15 * W - u * W * 1.3;
-        var base = flight.band === 'high' ? H * (W < 640 ? 0.17 : 0.13) : flight.band === 'moon' ? my : hz - H * 0.06;
-        var fy = base + (u - 0.5) * flight.climb * H + Math.sin(u * 6.28 + flight.wob) * mr * 0.3;
-        var dw = Math.max(70, Math.min(W, H) * 0.13) * flight.scale * (F.fw / 190);
-        var dh = dw * F.fh / F.fw, fr = Math.floor(t * F.fps) % F.n;
-        if (ready(F.img)) {
-          c.save(); c.translate(fx, fy); c.scale(flight.dir, 1); c.rotate(-flight.climb * 0.6 + Math.sin(u * 6.28 + flight.wob) * 0.05);
-          c.filter = flight.k === 'phoenix' ? 'brightness(0.95)' : 'brightness(' + flight.light + ') saturate(0.85)';
-          c.drawImage(F.img, (fr % F.cols) * F.fw, Math.floor(fr / F.cols) * F.fh, F.fw, F.fh, -dw / 2, -dh / 2, dw, dh);
-          if (BREATH[flight.k]) breathe(c, flight.br, flight.k, fr, -dw / 2, -dh / 2, dw / 460);
-          c.restore();
-        }
-      }
-    }
-    c.fillStyle = '#010202';
-    for (i = 0; i < ravens.length; i++) { var b = ravens[i]; var px = ((b.x + t * b.v) % 1.3 + 1.3) % 1.3 - 0.15; raven(c, px * W, b.y * H + Math.sin(t * 0.5 + b.ph) * 6, b.s, t * b.fl + b.ph); }
-    c.restore();
-    // treeline and water
-    c.save(); c.translate(0, sc * 0.22);
-    c.fillStyle = '#07100f'; c.beginPath(); c.moveTo(0, hz);
-    for (i = 0; i < trees.length; i++) c.lineTo(i / (trees.length - 1) * W, hz - trees[i] * H * 0.075);
-    c.lineTo(W, hz); c.fill();
-    g = c.createLinearGradient(0, hz, 0, H); g.addColorStop(0, '#1a2925'); g.addColorStop(0.4, '#0a1311'); g.addColorStop(1, '#040606');
-    c.fillStyle = g; c.fillRect(0, hz, W, H - hz + sc);
-    c.fillStyle = '#f2c879';
-    for (i = 0; i < 12; i++) { var yy = hz + 4 + i * i * 1.1 + i * 3; if (yy > H) break; var ww = mr * (0.4 + i * 0.2) * (0.8 + 0.2 * Math.sin(t * 0.9 + i * 1.7)); c.globalAlpha = 0.4 - i * 0.03; c.fillRect(mx - ww / 2 + Math.sin(t * 0.6 + i) * 3, yy, ww, 1.4); }
-    c.globalAlpha = 1;
-    // mist, thick at first, then it parts
-    var thick = STILL ? 1 : 1 + Math.max(0, 3.2 - age) * 1.4;
-    for (i = 0; i < mists.length; i++) {
-      var m = mists[i], cx = (((m.x + t * m.v) % 1.4) + 1.4) % 1.4 - 0.2;
-      var rg = c.createRadialGradient(cx * W, m.y * H, 0, cx * W, m.y * H, m.w * W);
-      rg.addColorStop(0, 'rgba(170,178,174,' + Math.min(0.5, m.a * thick) + ')'); rg.addColorStop(1, 'rgba(170,178,174,0)');
-      c.save(); c.translate(0, m.y * H); c.scale(1, 0.15 * (thick > 1 ? 1 + (thick - 1) * 0.8 : 1)); c.translate(0, -m.y * H);
-      c.fillStyle = rg; c.beginPath(); c.arc(cx * W, m.y * H, m.w * W, 0, 6.283); c.fill(); c.restore();
-    }
-    c.restore();
-    // reeds, nearest layer
-    c.save(); c.translate(0, sc * 0.08);
-    c.strokeStyle = '#010202'; c.fillStyle = '#010202'; c.lineWidth = 1.6; c.lineCap = 'round';
-    for (i = 0; i < reeds.length; i++) {
-      var q = reeds[i], sway = Math.sin(t * 0.8 + q.ph) * 5 + q.lean * q.h, tx = q.x + sway, ty = H - q.h;
-      c.beginPath(); c.moveTo(q.x, H); c.quadraticCurveTo(q.x + sway * 0.2, H - q.h * 0.55, tx, ty); c.stroke();
-      if (q.head) { c.beginPath(); c.ellipse(tx, ty + 7, 2.4, 8, sway * 0.01, 0, 6.283); c.fill(); }
-    }
-    c.restore();
-    // fireflies; on a computer they gather where the pointer is
-    c.save(); c.globalCompositeOperation = 'lighter';
-    if (mouse && performance.now() - mouse.t < 1500 && flies.length < 60 && Math.random() < 0.35)
-      flies.push({ x: mouse.x, y: mouse.y, vx: (Math.random() - 0.5) * 0.6, vy: -0.2 - Math.random() * 0.5, ph: Math.random() * 6.28, life: 2.5 });
-    for (i = flies.length - 1; i >= 0; i--) {
-      var f = flies[i];
-      f.x += f.vx + Math.sin(t * 0.9 + f.ph) * 0.35; f.y += f.vy * 0.6 + Math.cos(t * 0.7 + f.ph) * 0.25;
-      if (f.life < 1e8) { f.life -= 1 / 60; if (f.life <= 0) { flies.splice(i, 1); continue; } }
-      if (f.x < -10) f.x = W + 10; if (f.x > W + 10) f.x = -10; if (f.y < H * 0.3 && f.life > 1e8) f.y = H * 0.95;
-      var a = (0.35 + 0.65 * Math.max(0, Math.sin(t * 2 + f.ph))) * Math.min(1, f.life);
-      var fg = c.createRadialGradient(f.x, f.y, 0, f.x, f.y, 7); fg.addColorStop(0, 'rgba(242,200,121,' + a + ')'); fg.addColorStop(1, 'rgba(242,200,121,0)');
-      c.fillStyle = fg; c.fillRect(f.x - 7, f.y - 7, 14, 14);
-    }
-    c.restore();
-    // vignette so the logo reads
-    var vg = c.createRadialGradient(W / 2, H * 0.46, Math.min(W, H) * 0.15, W / 2, H * 0.46, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(4,6,6,0.85)'); vg.addColorStop(0.5, 'rgba(4,6,6,0.25)'); vg.addColorStop(1, 'rgba(4,6,6,0.75)');
-    c.fillStyle = vg; c.fillRect(0, 0, W, H);
-  }
-  size();
-  var redraw = loop(hero, draw);
-  window.addEventListener('resize', function () { size(); redraw(); });
-})();
-
-/* ---------- the beasts ---------- */
-(function () {
-  var cv = document.getElementById('beast'), S;
-  var B = {
-    storm: { name: 'Tempest Drake', epi: 'Lair: the Thunder Spire', label: 'The elder Tempest Drake in flight, wreathed in blue lightning.',
-      text: 'Lightning runs in its veins and crackles from its jaws when it roars. As an elder it flies inside its own storm, and its breath is a living bolt.',
-      fact: '<b>Elder aura:</b> blue lightning. Grown, it carries its rider above the clouds.' },
-    ember: { name: 'Emberwing Drake', epi: 'Lair: the Ember Lair', label: 'The elder Emberwing Drake in flight, wrapped in orange flame.',
-      text: 'A lean crimson drake whose belly glows like cooling lava and whose jaws never stop smoking. The elder burns so hot the air shimmers around its wings.',
-      fact: '<b>Elder aura:</b> roaring flame. Its fire turns castle gates to ash.' },
-    obsidian: { name: 'Obsidian Ravager', epi: 'Lair: the Obsidian Caldera', label: 'The elder Obsidian Ravager in flight, armoured in violet crystal.',
-      text: 'Armoured in volcanic glass, with violet crystal spikes along its spine and tail. Born in the fire under the mountain, it is almost impossible to wound.',
-      fact: '<b>Elder aura:</b> violet crystal fire. One of the eggs a Founder can choose.' },
-    bone: { name: 'Gravebone Wyrm', epi: 'Lair: the Wyrm Barrow', label: 'The elder Gravebone Wyrm in flight, its bones bound in green soul-fire.',
-      text: 'A dragon that would not stay dead. Bare bones bound together by green soul-fire that burns in its ribs and eyes, and blazes brighter with every year.',
-      fact: '<b>Elder aura:</b> green soul-fire. One of the eggs a Founder can choose.' },
-    lung: { name: 'Crimson Goldwing', epi: 'Lair: the Cloud Shrine', label: 'The elder Crimson Goldwing in flight, golden wings trailing jade light.',
-      text: 'A crimson drake with wings of beaten gold, kept by the priests of the Cloud Shrine. As an elder it trails a jade light across the sky.',
-      fact: '<b>Elder aura:</b> jade spirit-light. One of the eggs a Founder can choose.' },
-    king: { name: 'The Dragon King', epi: 'Lair: the Ashen Crown', label: 'The elder Dragon King in flight, crowned in golden fire.',
-      text: 'The oldest and mightiest dragon alive. Its horns are its crown, and no household can face it alone. Those who raise one rule the sky.',
-      fact: '<b>Elder aura:</b> royal gold. Its egg is the prize of the Sovereign of the World.' },
-    ancient: { name: 'Ancient Bloodwyrm', epi: 'Lair: unknown', label: 'The elder Ancient Bloodwyrm in flight, black hide cracked with blood-red fire.',
-      text: 'Black as old ash, with blood-red fire pulsing through every crack in its hide. No one knows where its kind nest. Your father found one egg, and left it to you.',
-      fact: '<b>Elder aura:</b> blood-red fire. Every reign begins with its egg.' },
-    phoenix: { name: 'Aurelion, the Undying Phoenix', epi: 'Chooses its own roost', label: 'Aurelion the phoenix in flight, its feathers burning gold and red.',
-      text: 'The rarest beast in the realm. It cannot be hunted, tamed or ridden: it comes only to a just ruler and leaves a tyrant. Once in each generation, a fallen ruler or heir of its house rises again from the phoenix fire.',
-      fact: '<b>Legendary.</b> Its tears heal the wounded, and where it nests winter cannot stop the harvest.' }
-  };
-  var THEME = {
-    storm:    { a: '#0f2350', b: '#02040a', glow: 'rgba(60,170,255,', mote: [150, 210, 255] },
-    ember:    { a: '#4a1406', b: '#080201', glow: 'rgba(255,120,20,', mote: [255, 170, 60] },
-    obsidian: { a: '#2a1050', b: '#050209', glow: 'rgba(176,70,255,', mote: [210, 150, 255] },
-    bone:     { a: '#0f3318', b: '#030605', glow: 'rgba(70,230,90,', mote: [130, 255, 140] },
-    lung:     { a: '#0d3a3a', b: '#020707', glow: 'rgba(80,226,206,', mote: [150, 245, 225] },
-    king:     { a: '#3d2a06', b: '#070501', glow: 'rgba(255,196,40,', mote: [255, 220, 110] },
-    ancient:  { a: '#3a0508', b: '#070101', glow: 'rgba(232,22,30,', mote: [255, 90, 70] },
-    phoenix:  { a: '#47300c', b: '#060301', glow: 'rgba(255,200,110,', mote: [255, 190, 90] }
-  };
-  var br = newBreather(), cur = 'storm', since = 0, parts = [], bolt = null, nextBolt = 1.2;
-  function size() { S = fit(cv); }
-  function set(k) {
-    cur = k; since = performance.now() / 1000; parts = []; bolt = null; nextBolt = 1.2; br = newBreather(); br.on = true;
-    var d = B[k];
-    document.getElementById('l-name').textContent = d.name;
-    document.getElementById('l-epi').textContent = d.epi;
-    document.getElementById('l-text').textContent = d.text;
-    document.getElementById('l-fact').innerHTML = d.fact;
-    cv.setAttribute('aria-label', d.label);
-    document.querySelectorAll('.tab').forEach(function (b) {
-      var on = b.dataset.k === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
-      if (on) document.getElementById('lore').setAttribute('aria-labelledby', b.id);
-    });
-    if (STILL) { var im = k === 'phoenix' ? PHX : elderArt(k); if (ready(im)) draw(4); else im.addEventListener('load', function () { draw(4); }, { once: true }); }
-  }
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  tabs.forEach(function (b, i) {
-    b.addEventListener('click', function () { set(b.dataset.k); });
-    b.addEventListener('keydown', function (e) {
-      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
-      if (j === null) return; e.preventDefault(); j = (j + tabs.length) % tabs.length; tabs[j].focus(); set(tabs[j].dataset.k);
-    });
-  });
-  function draw(t) {
-    var c = S.c, W = S.w, H = S.h, k = cur, th = THEME[k], age = STILL ? 3 : performance.now() / 1000 - since;
-    var fade = Math.min(1, age / 0.5), i, p;
-    c.clearRect(0, 0, W, H);
-    var g = c.createRadialGradient(W * 0.5, H * 0.45, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
-    g.addColorStop(0, th.a); g.addColorStop(1, th.b); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    // pulsing glow behind the beast
-    var pulse = 0.5 + 0.5 * Math.sin(t * 2);
-    var gl = c.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, Math.min(W, H) * 0.6);
-    gl.addColorStop(0, th.glow + (0.18 + pulse * 0.12) + ')'); gl.addColorStop(1, th.glow + '0)');
-    c.fillStyle = gl; c.fillRect(0, 0, W, H);
-    // lightning for the storm drake
-    var flash = 0;
-    if (k === 'storm') {
-      if (!STILL && age > nextBolt) {
-        nextBolt = age + 1.8 + Math.random() * 2.4;
-        var bx = W * (0.1 + Math.random() * 0.8), pts = [[bx, 0]];
-        while (pts[pts.length - 1][1] < H * (0.5 + Math.random() * 0.5)) { var lp = pts[pts.length - 1]; pts.push([lp[0] + (Math.random() - 0.5) * W * 0.09, lp[1] + H * (0.05 + Math.random() * 0.07)]); }
-        bolt = { pts: pts, at: age };
-      }
-      flash = bolt ? Math.max(0, 1 - (age - bolt.at) / 0.35) : 0;
-      if (flash > 0) {
-        c.fillStyle = 'rgba(150,190,255,' + flash * 0.22 + ')'; c.fillRect(0, 0, W, H);
-        c.strokeStyle = 'rgba(225,238,255,' + flash + ')'; c.lineWidth = 2; c.shadowColor = '#7fb0ff'; c.shadowBlur = 18;
-        c.beginPath(); bolt.pts.forEach(function (q, j) { j ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.stroke(); c.shadowBlur = 0;
-      }
-    }
-    // drifting motes in the beast's own colour
-    if (!STILL && Math.random() < 0.45) parts.push({ x: Math.random() * W, y: H + 4, vx: (Math.random() - 0.5) * 0.4, vy: -0.4 - Math.random() * 0.9, r: 0.8 + Math.random() * 2, l: 1 });
-    c.save(); c.globalCompositeOperation = 'lighter';
-    for (i = parts.length - 1; i >= 0; i--) {
-      p = parts[i]; p.x += p.vx + Math.sin(t * 2 + i) * 0.25; p.y += p.vy; p.l -= 0.004;
-      if (p.l <= 0 || p.y < -5) { parts.splice(i, 1); continue; }
-      c.fillStyle = 'rgba(' + th.mote[0] + ',' + th.mote[1] + ',' + th.mote[2] + ',' + p.l * 0.8 + ')';
-      c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill();
-    }
-    c.restore();
-    // the beast itself
-    c.save(); c.globalAlpha = fade;
-    if (k === 'phoenix') {
-      if (ready(PHX)) {
-        var fr = Math.floor(t * 9.61) % 8, pw = Math.min(W * 0.72, H * 0.86 * 206 / 200), ph = pw * 200 / 206;
-        c.translate(W / 2, H / 2 + Math.sin(t * 1.4) * H * 0.03);
-        c.shadowColor = 'rgba(255,190,90,0.7)'; c.shadowBlur = 30;
-        c.drawImage(PHX, fr * 206, 0, 206, 200, -pw / 2, -ph / 2, pw, ph);
-      }
-    } else {
-      var im = elderArt(k), fh = ELDERS[k];
-      if (ready(im)) {
-        var ef = Math.floor(t * 7.14) % 20, ih = Math.min(H * 1.22, W * 1.12 * fh / 460), iw = ih * 460 / fh;
-        c.translate(W / 2, H / 2 + Math.sin(t * 1.1) * H * 0.02);
-        c.drawImage(im, (ef % 8) * 460, Math.floor(ef / 8) * fh, 460, fh, -iw / 2, -ih / 2, iw, ih);
-        breathe(c, br, k, ef, -iw / 2, -ih / 2, iw / 460);
-        if (flash > 0) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = flash * 0.3; c.drawImage(im, (ef % 8) * 460, Math.floor(ef / 8) * fh, 460, fh, -iw / 2, -ih / 2, iw, ih); }
-      }
-    }
-    c.restore();
-  }
-  size();
-  var redraw = loop(cv, draw);
-  [elderArt('storm'), PHX].forEach(function (im) { im.addEventListener('load', function () { if (STILL) redraw(); }); });
-  window.addEventListener('resize', function () { size(); redraw(); });
-})();
-
-/* ---------- embers behind the game ---------- */
-(function () {
-  var cv = document.getElementById('embers'), band = cv.parentNode, S, sparks = [];
-  function size() { S = fit(cv); }
-  function draw(t) {
-    var c = S.c, W = S.w, H = S.h;
-    c.clearRect(0, 0, W, H);
-    var glow = c.createRadialGradient(W * 0.75, H * 1.05, 0, W * 0.75, H * 1.05, Math.max(W, H) * 0.7);
-    glow.addColorStop(0, 'rgba(224,112,58,' + (0.22 + 0.04 * Math.sin(t * 1.3)) + ')'); glow.addColorStop(1, 'rgba(224,112,58,0)');
-    c.fillStyle = glow; c.fillRect(0, 0, W, H);
-    if (STILL) return;
-    var want = Math.min(70, W / 18);
-    while (sparks.length < want) sparks.push({ x: Math.random() * W, y: H + Math.random() * H * 0.5, vy: 0.3 + Math.random() * 0.8, r: 0.6 + Math.random() * 1.8, ph: Math.random() * 6.28, l: 0.4 + Math.random() * 0.6 });
-    c.save(); c.globalCompositeOperation = 'lighter';
-    for (var i = 0; i < sparks.length; i++) {
-      var s = sparks[i];
-      s.y -= s.vy; s.x += Math.sin(t * 1.1 + s.ph) * 0.4;
-      if (s.y < -10) { s.y = H + 10; s.x = Math.random() * W; }
-      var a = s.l * Math.min(1, (H - s.y) / (H * 0.2) + 0.2) * Math.min(1, s.y / (H * 0.4)) * (0.6 + 0.4 * Math.sin(t * 3 + s.ph));
-      c.fillStyle = 'rgba(255,' + (120 + (s.ph * 20 | 0)) + ',50,' + Math.max(0, a) + ')';
-      c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.283); c.fill();
-    }
-    c.restore();
-  }
-  size();
-  var redraw = loop(band, draw);
-  window.addEventListener('resize', function () { size(); redraw(); });
-})();
-
-/* ---------- the chronicle ---------- */
-(function () {
-  var names = ['Aldric', 'Maren', 'Isolde', 'Corvin', 'Thessa', 'Edmar', 'Rowena', 'Halden', 'Sybil', 'Oswin', 'Brannoc', 'Elira', 'Garrick', 'Ysolt'];
-  var traits = ['the Builder', 'the Steward', 'the Warrior', 'the Strategist', 'the Pious', 'the Charmer', 'the Diplomat', 'the Farmer'];
-  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  function fate() { return 52 + Math.floor(Math.random() * 26); }
-  var year = 1, gen = 1, ruler = { name: 'You', age: 24, fate: fate() }, heir = null;
-  var log = [['Year 1', 'Your father dies aged 61. You are crowned, and inherit his dragon egg.']];
-  var elR = document.getElementById('c-ruler'), elA = document.getElementById('c-age'), elG = document.getElementById('c-gen'),
-      elL = document.getElementById('c-log'), crown = document.getElementById('c-crown');
-  function show() {
-    elR.textContent = ruler.name; elA.textContent = ruler.age; elG.textContent = gen;
-    elL.textContent = '';
-    log.slice(0, 5).forEach(function (e) {
-      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
-      a.textContent = e[0]; b.textContent = e[1]; li.appendChild(a); li.appendChild(b); elL.appendChild(li);
-    });
-  }
-  document.getElementById('c-go').addEventListener('click', function () {
-    var yrs = 5 + Math.floor(Math.random() * 8);
-    year += yrs; ruler.age += yrs; if (heir) heir.age += yrs;
-    var stamp = 'Year ' + year;
-    if (!heir) {
-      heir = { name: pick(names), age: Math.floor(Math.random() * yrs), trait: pick(traits) };
-      log.unshift([stamp, 'An heir is born to the house: ' + heir.name + '.']);
-    } else if (ruler.age >= ruler.fate && heir.age >= 16) {
-      var who = ruler.name === 'You' ? 'You die' : ruler.name + ' dies';
-      log.unshift([stamp, who + ' aged ' + ruler.age + '. ' + heir.name + ' ' + heir.trait + ' is crowned.']);
-      ruler = { name: heir.name, age: heir.age, fate: Math.max(heir.age + 12, fate()) };
-      heir = null; gen += 1;
-      crown.classList.remove('pass'); void crown.offsetWidth; crown.classList.add('pass');
-    } else if (heir.age >= 16 && !heir.grown) {
-      heir.grown = true;
-      log.unshift([stamp, heir.name + ' comes of age and is known as ' + heir.trait + '.']);
-    } else {
-      log.unshift([stamp, pick(['A dragon of the house reaches its final form.', 'A neighbouring lord swears fealty.', 'A siege ends in surrender. A new fief is yours.', 'The harvest is rich and the treasury fills.', 'A phoenix is seen over the estate.'])]);
-    }
-    show();
-  });
-  show();
-})();
-
-/* ---------- copy the contact address ---------- */
-document.querySelectorAll('.copy').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
-    try { navigator.clipboard.writeText(b.dataset.copy).then(done, function () {}); } catch (e) {}
-    try { track('copy_email', {}); } catch (e) {}
-  });
-});
-
-/* ---------- cookie choice and events ---------- */
-(function () {
-  var box = document.getElementById('notice');
-  function choose(v) {
-    try { localStorage.setItem('fen-analytics', v); } catch (e) {}
-    gtag('consent', 'update', { analytics_storage: v === 'yes' ? 'granted' : 'denied' });
-    box.hidden = true;
-  }
-  if (!GA_CHOICE) box.hidden = false;
-  document.getElementById('ga-yes').addEventListener('click', function () { choose('yes'); });
-  document.getElementById('ga-no').addEventListener('click', function () { choose('no'); });
-  document.getElementById('ga-reset').addEventListener('click', function () { box.hidden = false; });
-  document.querySelectorAll('a[href="#privacy"]').forEach(function (l) { l.addEventListener('click', function () { document.getElementById('privacy').open = true; }); });
-  document.querySelectorAll('.tab').forEach(function (b) { b.addEventListener('click', function () { track('view_beast', { beast: b.dataset.k }); }); });
-  var years = 0;
-  document.getElementById('c-go').addEventListener('click', function () { years++; if (years === 1 || years % 5 === 0) track('let_years_pass', { presses: years }); });
-  document.querySelectorAll('.nav a, .cue').forEach(function (a) { a.addEventListener('click', function () { track('nav_click', { target: a.getAttribute('href') }); }); });
-})();
-
-// The Darkness Has a Job: environment gallery and drifting dust in the light
-(function () {
-  var main = document.getElementById('d-shot'), cap = document.getElementById('d-cap');
-  document.querySelectorAll('#darkness .thumbs button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('#darkness .thumbs button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      main.src = 'assets/darkness/' + b.dataset.src + '.webp';
-      main.alt = b.querySelector('img').alt;
-      cap.textContent = b.dataset.cap;
-      if (typeof track === 'function') track('darkness_env', { env: b.dataset.src });
-    });
-  });
-  var cv = document.getElementById('motes');
-  if (!cv || STILL) return;
-  var ctx = cv.getContext('2d'), r = rng(29), dots = [];
-  for (var i = 0; i < 46; i++) dots.push({ x: r(), y: r(), s: 0.4 + r() * 1.4, v: 0.02 + r() * 0.05, p: r() * 6.28 });
-  function draw(t) {
-    var w = cv.clientWidth, h = cv.clientHeight, d = window.devicePixelRatio || 1;
-    if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    var g = ctx.createRadialGradient(w * 0.82, -h * 0.05, 0, w * 0.82, -h * 0.05, h * 0.9);
-    g.addColorStop(0, 'rgba(244,236,220,0.10)'); g.addColorStop(1, 'rgba(244,236,220,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    dots.forEach(function (o) {
-      var x = ((o.x + Math.sin(t / 4000 + o.p) * 0.02) % 1) * w, y = ((o.y - t / 1000 * o.v * 0.05 + 10) % 1) * h;
-      ctx.fillStyle = 'rgba(244,236,220,' + (0.18 + 0.18 * Math.sin(t / 900 + o.p)) + ')';
-      ctx.fillRect(x, y, o.s, o.s);
-    });
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-})();
-</script>
+<script src="/assets/site.js" defer></script>
+<script src="/games/ashen-dynasty/art.js" defer></script>
+<script src="/assets/home.js" defer></script>
 </body>
 </html>
