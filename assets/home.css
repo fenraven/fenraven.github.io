@@ -51,5 +51,6 @@
 .card h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole card is the link */
 .card .sub { color: var(--c-accent, var(--gold)); font-size: 1.2rem; }
 .card .status { font-size: var(--step--1); color: var(--c-accent, var(--gold)); letter-spacing: 0.04em; }
+.card .status a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 .card.ashen { --c-bg: #0c0514; --c-rule: #2a1840; --c-accent: #f0c878; }
 .card.inexo { --c-bg: #0d0b12; --c-rule: #2a2533; --c-accent: #b9a6ff; }
