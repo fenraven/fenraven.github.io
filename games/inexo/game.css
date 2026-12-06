@@ -11,7 +11,8 @@
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px #232325; background: #000; }
 .shots figcaption { font-family: var(--accent); font-style: italic; color: #e8d9b8; font-size: 1.1rem; margin-top: 0.4rem; }
-.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+.thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+@media (max-width: 560px) { .thumbs { grid-template-columns: repeat(3, 1fr); } }
 .thumbs button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; opacity: 0.55; transition: opacity .2s; }
 .thumbs button img { border-radius: 8px; }
 .thumbs button[aria-pressed="true"], .thumbs button:hover, .thumbs button:focus-visible { opacity: 1; outline: 1px solid #e8d9b8; outline-offset: 2px; }
