@@ -31,3 +31,17 @@
   }
   requestAnimationFrame(draw);
 })();
+
+document.querySelectorAll('.trailer .yt').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+    f.title = 'Inexo trailer';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    var wrap = document.createElement('div');
+    wrap.className = 'yt';
+    wrap.appendChild(f);
+    b.replaceWith(wrap);
+  });
+});
